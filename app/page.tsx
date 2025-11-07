@@ -39,7 +39,7 @@ export default function Home() {
         </p>
         <button
           onClick={scrollToCalculator}
-          className="bg-[#008080] text-white text-[2rem] px-12 py-2 rounded-full shadow-md hover:bg-[#009999] transition duration-300 mb-[3.8rem]"
+          className="bg-[#008080] text-white text-[2rem] px-12 py-2 rounded-full shadow-md hover:bg-[#009999] hover:scale-105 transition duration-300 mb-[7.1rem]"
         >
           Start
         </button>
