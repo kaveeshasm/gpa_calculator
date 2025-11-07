@@ -1,6 +1,8 @@
 "use client";
 import { Archivo_Black } from "next/font/google";
 import GraduateHat from "./graduation-hat.png";
+import GPACalculator from "./GPACalculator";
+import Link from "next/link";
 
 const archivoBlack = Archivo_Black({
   subsets: ["latin"],
@@ -11,34 +13,39 @@ const archivoBlack = Archivo_Black({
 export default function Home() {
 
   const scrollToCalculator = () => {
-    const section = document.getElementById("calculator");
+    const section = document.getElementById("calculator-section");
     if (section) {
       section.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <div className="flex flex-col items-center justify-center  text-center bg-gray-50">
-      <img src={GraduateHat.src} alt="Graduation Hat" className="w-32 h-32 mt-15" />
-      <h1 className={`text-[5rem] text-[#008080] mb-4 ${archivoBlack.className}`}>
-        GPA Calculator
-      </h1>
-      <p className="text-lg text-gray-600 max-w-md mb-20">
-        Easily calculate your GPA and keep track of your academic performance with our simple and accurate tool.
-      </p>
-      <button
-        onClick={scrollToCalculator}
-        className="bg-[#008080] text-white text-[2rem] px-12 py-2 rounded-full shadow-md hover:bg-[#009999] transition duration-300"
-      >
-        Start
-      </button>
-      <div
-        id="calculator"
-        className="mt-40 h-screen flex items-center justify-center bg-white"
-      >
-        <h2 className="text-2xl font-semibold text-gray-800">
-          GPA Calculator Section (coming soon)
-        </h2>
+    <div>
+      
+      <div className="absolute top-6 right-6">
+        <Link href="/signup">
+        <button className="bg-[#008080] text-white font-semibold px-5 py-2 rounded-xl shadow-md hover:bg-[#009999] hover:scale-105 transition">
+          Join Your Community
+        </button>
+        </Link>
+      </div>
+      <div className="flex flex-col items-center justify-center text-center bg-gray-50">
+        <img src={GraduateHat.src} alt="Graduation Hat" className="w-32 h-32 mt-15" />
+        <h1 className={`text-[5rem] text-[#008080] mb-4 ${archivoBlack.className}`}>
+          GPA Calculator
+        </h1>
+        <p className="text-lg text-gray-600 max-w-md mb-20">
+          Easily calculate your GPA and keep track of your academic performance with our simple and accurate tool.
+        </p>
+        <button
+          onClick={scrollToCalculator}
+          className="bg-[#008080] text-white text-[2rem] px-12 py-2 rounded-full shadow-md hover:bg-[#009999] transition duration-300 mb-[3.8rem]"
+        >
+          Start
+        </button>
+        <section id="calculator-section">
+          <GPACalculator />
+        </section>
       </div>
     </div>
   );
