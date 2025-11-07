@@ -12,11 +12,27 @@ import {
 } from "firebase/firestore";
 import { onAuthStateChanged } from "firebase/auth";
 import { useRouter } from "next/navigation";
-import GPACalculator from "../GPACalculator"; // Import your GPA calculator component
+
+interface GradePoint {
+  grade: string;
+  point: number;
+}
+
+interface Subject {
+  id: string;
+  name: string;
+  grade: string;
+  credits: number;
+}
+
+interface SemesterData {
+  [key: string]: Subject[];
+}
 
 interface GPAEntry {
   name: string;
   gpa: number;
+  date: string;
 }
 
 interface User {
@@ -28,7 +44,25 @@ interface User {
   degree?: string;
   year?: string;
   gpaHistory?: GPAEntry[];
+  gradePoints?: GradePoint[];
+  semesterData?: SemesterData;
 }
+
+// Default grade point values
+const defaultGradePoints: GradePoint[] = [
+  { grade: "A+", point: 4.0 },
+  { grade: "A", point: 4.0 },
+  { grade: "A-", point: 3.7 },
+  { grade: "B+", point: 3.3 },
+  { grade: "B", point: 3.0 },
+  { grade: "B-", point: 2.7 },
+  { grade: "C+", point: 2.3 },
+  { grade: "C", point: 2.0 },
+  { grade: "C-", point: 1.7 },
+  { grade: "D+", point: 1.3 },
+  { grade: "D", point: 1.0 },
+  { grade: "F", point: 0.0 },
+];
 
 // University data
 const universities = [
@@ -81,6 +115,9 @@ export default function Community() {
   const [gpaHistory, setGpaHistory] = useState<GPAEntry[]>([]);
   const [newGpaName, setNewGpaName] = useState("");
   const [currentGpa, setCurrentGpa] = useState(0);
+  const [gpaCalculated, setGpaCalculated] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const router = useRouter();
   
   // Selection states for the modal
@@ -90,6 +127,17 @@ export default function Community() {
   const [selectedDegree, setSelectedDegree] = useState(user?.degree || "");
   const [selectedYear, setSelectedYear] = useState(user?.year || "");
   const [selectionStep, setSelectionStep] = useState(0);
+
+  // GPA Calculator states
+  const [gradePoints, setGradePoints] = useState<GradePoint[]>(defaultGradePoints);
+  const [editGradePoints, setEditGradePoints] = useState(false);
+  const [selectedAcademicYear, setSelectedAcademicYear] = useState("1");
+  const [selectedSemester, setSelectedSemester] = useState("1");
+  const [semesterData, setSemesterData] = useState<SemesterData>({});
+  const [showAddData, setShowAddData] = useState(false);
+  const [showSemesterData, setShowSemesterData] = useState(false);
+  const [newSubject, setNewSubject] = useState({ name: "", grade: "A", credits: 3 });
+  const [editingSubject, setEditingSubject] = useState<string | null>(null);
 
   useEffect(() => {
     const unsubscribeAuth = onAuthStateChanged(auth, async (currentUser) => {
@@ -117,6 +165,16 @@ export default function Community() {
         setSelectedFaculty(userData.faculty || "");
         setSelectedDegree(userData.degree || "");
         setSelectedYear(userData.year || "");
+        
+        // Load user's grade points or use defaults
+        if (userData.gradePoints && userData.gradePoints.length > 0) {
+          setGradePoints(userData.gradePoints);
+        }
+        
+        // Load semester data
+        if (userData.semesterData) {
+          setSemesterData(userData.semesterData);
+        }
 
       } catch (error) {
         console.error("Error loading user:", error);
@@ -150,7 +208,6 @@ export default function Community() {
     return () => unsubscribeLeaderboard();
   }, [user?.university, user?.faculty, user?.degree, user?.year]);
 
-
   const userRank = leaderboard.findIndex((u) => u.email === user?.email) + 1;
 
   const calculateFinalGPA = (list: GPAEntry[]) => {
@@ -159,13 +216,54 @@ export default function Community() {
     return parseFloat((total / list.length).toFixed(2));
   };
 
+  const calculateGPA = (subjects: Subject[]) => {
+    if (subjects.length === 0) return 0;
+    
+    let totalPoints = 0;
+    let totalCredits = 0;
+    
+    subjects.forEach(subject => {
+      const gradePoint = gradePoints.find(gp => gp.grade === subject.grade);
+      if (gradePoint) {
+        totalPoints += gradePoint.point * subject.credits;
+        totalCredits += subject.credits;
+      }
+    });
+    
+    return totalCredits > 0 ? parseFloat((totalPoints / totalCredits).toFixed(2)) : 0;
+  };
+
+  const handleGpaCalculated = (gpa: number) => {
+    setCurrentGpa(gpa);
+    setGpaCalculated(true);
+    setError("");
+  };
+
   const addGpaEntry = async () => {
-    if (!newGpaName || currentGpa === 0 || !user?.id) {
-      alert("Please enter a semester name and calculate a GPA.");
+    // Clear previous messages
+    setError("");
+    setSuccess("");
+    
+    // Validate inputs
+    if (!newGpaName.trim()) {
+      setError("Please enter a semester name.");
+      return;
+    }
+    
+    if (!gpaCalculated || currentGpa === 0) {
+      setError("Please calculate your GPA first using the calculator above.");
+      return;
+    }
+    
+    if (!user?.id) {
+      setError("User information not available. Please refresh the page.");
       return;
     }
 
-    const updatedList = [...gpaHistory, { name: newGpaName, gpa: currentGpa }];
+    // Create date string for the entry
+    const date = new Date().toLocaleDateString();
+
+    const updatedList = [...gpaHistory, { name: newGpaName, gpa: currentGpa, date }];
     const newFinalGPA = calculateFinalGPA(updatedList);
 
     try {
@@ -178,15 +276,25 @@ export default function Community() {
       setGpaHistory(updatedList);
       setUser({ ...user, gpa: newFinalGPA });
       setNewGpaName("");
-      alert("GPA added successfully!");
+      setCurrentGpa(0);
+      setGpaCalculated(false);
+      setSuccess("GPA added successfully!");
+      
+      // Clear success message after 3 seconds
+      setTimeout(() => setSuccess(""), 3000);
     } catch (error) {
       console.error("❌ Firestore update failed:", error);
-      alert("Failed to add GPA.");
+      setError("Failed to add GPA. Please try again.");
     }
   };
 
   const removeGpaEntry = async (name: string) => {
     if (!user?.id) return;
+    
+    // Clear previous messages
+    setError("");
+    setSuccess("");
+    
     const updatedList = gpaHistory.filter((entry) => entry.name !== name);
     const newFinalGPA = calculateFinalGPA(updatedList);
 
@@ -199,9 +307,13 @@ export default function Community() {
 
       setGpaHistory(updatedList);
       setUser({ ...user, gpa: newFinalGPA });
+      setSuccess("GPA entry removed successfully!");
+      
+      // Clear success message after 3 seconds
+      setTimeout(() => setSuccess(""), 3000);
     } catch (error) {
       console.error("❌ Failed to remove GPA entry:", error);
-      alert("Failed to remove GPA entry.");
+      setError("Failed to remove GPA entry. Please try again.");
     }
   };
 
@@ -228,10 +340,11 @@ export default function Community() {
       setShowUniSelection(false);
       setSelectionStep(0);
       
-      alert("Community settings updated!");
+      setSuccess("Community settings updated!");
+      setTimeout(() => setSuccess(""), 3000);
     } catch (error) {
       console.error("❌ Failed to save user selections:", error);
-      alert("Failed to update community settings.");
+      setError("Failed to update community settings. Please try again.");
     }
   };
 
@@ -256,11 +369,123 @@ export default function Community() {
       setSelectedYear("");
       setLeaderboard([]);
       
-      alert("You have left the community.");
+      setSuccess("You have left the community.");
+      setTimeout(() => setSuccess(""), 3000);
     } catch (error) {
       console.error("❌ Failed to leave community:", error);
-      alert("Failed to leave community.");
+      setError("Failed to leave community. Please try again.");
     }
+  };
+
+  // Grade points functions
+  const saveGradePoints = async () => {
+    if (!user?.id) return;
+    
+    try {
+      const userRef = doc(db, "users", user.id);
+      await updateDoc(userRef, { gradePoints });
+      
+      setSuccess("Grade points updated successfully!");
+      setEditGradePoints(false);
+      setTimeout(() => setSuccess(""), 3000);
+    } catch (error) {
+      console.error("❌ Failed to update grade points:", error);
+      setError("Failed to update grade points. Please try again.");
+    }
+  };
+
+  const resetGradePoints = () => {
+    setGradePoints([...defaultGradePoints]);
+  };
+
+  const updateGradePoint = (index: number, field: 'grade' | 'point', value: string | number) => {
+    const updated = [...gradePoints];
+    if (field === 'grade') {
+      updated[index].grade = value as string;
+    } else {
+      updated[index].point = Number(value);
+    }
+    setGradePoints(updated);
+  };
+
+  // Semester data functions
+  const getSemesterKey = () => {
+    return `year${selectedAcademicYear}sem${selectedSemester}`;
+  };
+
+  const getCurrentSemesterData = () => {
+    const key = getSemesterKey();
+    return semesterData[key] || [];
+  };
+
+  const addSubject = () => {
+    if (!newSubject.name.trim()) {
+      setError("Please enter a subject name.");
+      return;
+    }
+    
+    const key = getSemesterKey();
+    const currentData = getCurrentSemesterData();
+    const newSubjectWithId = {
+      ...newSubject,
+      id: Date.now().toString()
+    };
+    
+    setSemesterData({
+      ...semesterData,
+      [key]: [...currentData, newSubjectWithId]
+    });
+    
+    setNewSubject({ name: "", grade: "A", credits: 3 });
+    setSuccess("Subject added successfully!");
+    setTimeout(() => setSuccess(""), 3000);
+  };
+
+  const updateSubject = (id: string, field: 'name' | 'grade' | 'credits', value: string | number) => {
+    const key = getSemesterKey();
+    const currentData = getCurrentSemesterData();
+    const updatedData = currentData.map(subject => {
+      if (subject.id === id) {
+        return { ...subject, [field]: field === 'credits' ? Number(value) : value };
+      }
+      return subject;
+    });
+    
+    setSemesterData({
+      ...semesterData,
+      [key]: updatedData
+    });
+  };
+
+  const deleteSubject = (id: string) => {
+    const key = getSemesterKey();
+    const currentData = getCurrentSemesterData();
+    const updatedData = currentData.filter(subject => subject.id !== id);
+    
+    setSemesterData({
+      ...semesterData,
+      [key]: updatedData
+    });
+  };
+
+  const saveSemesterData = async () => {
+    if (!user?.id) return;
+    
+    try {
+      const userRef = doc(db, "users", user.id);
+      await updateDoc(userRef, { semesterData });
+      
+      setSuccess("Semester data saved successfully!");
+      setTimeout(() => setSuccess(""), 3000);
+    } catch (error) {
+      console.error("❌ Failed to save semester data:", error);
+      setError("Failed to save semester data. Please try again.");
+    }
+  };
+
+  const calculateSemesterGPA = () => {
+    const subjects = getCurrentSemesterData();
+    return calculateGPA(subjects);
   };
 
   // --- Modal Rendering Logic ---
@@ -361,25 +586,297 @@ export default function Community() {
         </div>
       </header>
 
+      {/* Success/Error Messages */}
+      {success && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+            {success}
+          </div>
+        </div>
+      )}
+      
+      {error && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+            {error}
+          </div>
+        </div>
+      )}
+
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
           {/* Left Column: GPA Management */}
           <div className="lg:col-span-2 space-y-6">
+            {/* Grade Points Card */}
+            <div className="bg-white shadow-lg rounded-xl p-6">
+              <div className="flex justify-between items-center mb-4 border-b pb-2">
+                <h2 className="text-xl font-bold text-[#008080]">Grade Point Values</h2>
+                <button 
+                  onClick={() => setEditGradePoints(!editGradePoints)} 
+                  className="px-4 py-2 bg-[#008080] text-white rounded-lg hover:bg-[#006666] transition-colors text-sm font-medium"
+                >
+                  {editGradePoints ? "Cancel" : "Edit"}
+                </button>
+              </div>
+              
+              {editGradePoints ? (
+                <div>
+                  <div className="grid grid-cols-2 gap-2 mb-4">
+                    <div className="font-semibold text-gray-700">Grade</div>
+                    <div className="font-semibold text-gray-700">Point Value</div>
+                  </div>
+                  {gradePoints.map((gp, index) => (
+                    <div key={index} className="grid grid-cols-2 gap-2 mb-2">
+                      <input
+                        type="text"
+                        value={gp.grade}
+                        onChange={(e) => updateGradePoint(index, 'grade', e.target.value)}
+                        className="p-2 border border-gray-300 rounded"
+                      />
+                      <input
+                        type="number"
+                        step="0.1"
+                        min="0"
+                        max="4"
+                        value={gp.point}
+                        onChange={(e) => updateGradePoint(index, 'point', e.target.value)}
+                        className="p-2 border border-gray-300 rounded"
+                      />
+                    </div>
+                  ))}
+                  <div className="flex gap-2 mt-4">
+                    <button 
+                      onClick={saveGradePoints} 
+                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    >
+                      Save
+                    </button>
+                    <button 
+                      onClick={resetGradePoints} 
+                      className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors"
+                    >
+                      Reset to Default
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  {gradePoints.map((gp, index) => (
+                    <div key={index} className="flex justify-between p-2 border-b">
+                      <span className="font-medium">{gp.grade}</span>
+                      <span>{gp.point}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* GPA Calculator Card */}
             <div className="bg-white shadow-lg rounded-xl p-6">
               <h2 className="text-xl font-bold text-[#008080] mb-4 border-b pb-2">GPA Calculator</h2>
-              <GPACalculator onGpaCalculated={setCurrentGpa} />
+              
+              {/* Year/Semester Selection */}
+              <div className="mb-4">
+                <button 
+                  onClick={() => setShowAddData(!showAddData)} 
+                  className="w-full bg-[#008080] text-white py-2 rounded-lg hover:bg-[#006666] transition-colors font-semibold"
+                >
+                  Add Data
+                </button>
+                
+                {showAddData && (
+                  <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+                    <div className="grid grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Year</label>
+                        <select 
+                          value={selectedAcademicYear} 
+                          onChange={(e) => setSelectedAcademicYear(e.target.value)}
+                          className="w-full p-2 border border-gray-300 rounded"
+                        >
+                          {[1, 2, 3, 4, 5].map(year => (
+                            <option key={year} value={year}>Year {year}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Semester</label>
+                        <select 
+                          value={selectedSemester} 
+                          onChange={(e) => setSelectedSemester(e.target.value)}
+                          className="w-full p-2 border border-gray-300 rounded"
+                        >
+                          <option value="1">Semester 1</option>
+                          <option value="2">Semester 2</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <button 
+                      onClick={() => setShowSemesterData(!showSemesterData)} 
+                      className="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition-colors font-semibold"
+                    >
+                      View Added Data
+                    </button>
+                  </div>
+                )}
+              </div>
+              
+              {/* Semester Data Table */}
+              {showSemesterData && (
+                <div className="mb-4 p-4 bg-gray-50 rounded-lg">
+                  <h3 className="font-semibold text-lg mb-2">Year {selectedAcademicYear}, Semester {selectedSemester}</h3>
+                  
+                  <div className="mb-4">
+                    <div className="grid grid-cols-4 gap-2 mb-2">
+                      <div className="font-semibold text-gray-700">Subject Name</div>
+                      <div className="font-semibold text-gray-700">Grade</div>
+                      <div className="font-semibold text-gray-700">Credits</div>
+                      <div className="font-semibold text-gray-700">Actions</div>
+                    </div>
+                    
+                    {getCurrentSemesterData().map(subject => (
+                      <div key={subject.id} className="grid grid-cols-4 gap-2 mb-2">
+                        {editingSubject === subject.id ? (
+                          <>
+                            <input
+                              type="text"
+                              value={subject.name}
+                              onChange={(e) => updateSubject(subject.id, 'name', e.target.value)}
+                              className="p-1 border border-gray-300 rounded"
+                            />
+                            <select
+                              value={subject.grade}
+                              onChange={(e) => updateSubject(subject.id, 'grade', e.target.value)}
+                              className="p-1 border border-gray-300 rounded"
+                            >
+                              {gradePoints.map(gp => (
+                                <option key={gp.grade} value={gp.grade}>{gp.grade}</option>
+                              ))}
+                            </select>
+                            <input
+                              type="number"
+                              min="1"
+                              max="10"
+                              value={subject.credits}
+                              onChange={(e) => updateSubject(subject.id, 'credits', e.target.value)}
+                              className="p-1 border border-gray-300 rounded"
+                            />
+                            <div className="flex gap-1">
+                              <button
+                                onClick={() => setEditingSubject(null)}
+                                className="px-2 py-1 bg-green-600 text-white rounded text-xs"
+                              >
+                                Save
+                              </button>
+                              <button
+                                onClick={() => deleteSubject(subject.id)}
+                                className="px-2 py-1 bg-red-600 text-white rounded text-xs"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div className="p-1">{subject.name}</div>
+                            <div className="p-1">{subject.grade}</div>
+                            <div className="p-1">{subject.credits}</div>
+                            <div className="flex gap-1">
+                              <button
+                                onClick={() => setEditingSubject(subject.id)}
+                                className="px-2 py-1 bg-blue-600 text-white rounded text-xs"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                onClick={() => deleteSubject(subject.id)}
+                                className="px-2 py-1 bg-red-600 text-white rounded text-xs"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    ))}
+                    
+                    {/* Add new subject form */}
+                    <div className="grid grid-cols-4 gap-2 mt-2 pt-2 border-t">
+                      <input
+                        type="text"
+                        placeholder="Subject name"
+                        value={newSubject.name}
+                        onChange={(e) => setNewSubject({...newSubject, name: e.target.value})}
+                        className="p-1 border border-gray-300 rounded"
+                      />
+                      <select
+                        value={newSubject.grade}
+                        onChange={(e) => setNewSubject({...newSubject, grade: e.target.value})}
+                        className="p-1 border border-gray-300 rounded"
+                      >
+                        {gradePoints.map(gp => (
+                          <option key={gp.grade} value={gp.grade}>{gp.grade}</option>
+                        ))}
+                      </select>
+                      <input
+                        type="number"
+                        min="1"
+                        max="10"
+                        value={newSubject.credits}
+                        onChange={(e) => setNewSubject({...newSubject, credits: Number(e.target.value)})}
+                        className="p-1 border border-gray-300 rounded"
+                      />
+                      <button
+                        onClick={addSubject}
+                        className="px-2 py-1 bg-green-600 text-white rounded text-xs"
+                      >
+                        Add
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between items-center mb-2">
+                    <div className="font-semibold">Calculated GPA: {calculateSemesterGPA().toFixed(2)}</div>
+                    <button 
+                      onClick={saveSemesterData} 
+                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    >
+                      Save Semester Data
+                    </button>
+                  </div>
+                </div>
+              )}
+              
+              {/* Display Calculated GPA */}
+              {gpaCalculated && (
+                <div className="mt-4 p-4 bg-teal-50 rounded-lg border border-teal-200">
+                  <p className="text-center text-lg font-semibold text-[#008080]">
+                    Calculated GPA: <span className="text-2xl">{currentGpa.toFixed(2)}</span>
+                  </p>
+                </div>
+              )}
+              
               <div className="mt-6 space-y-3">
-                <input
-                  type="text"
-                  placeholder="e.g., 1st Semester"
-                  value={newGpaName}
-                  onChange={(e) => setNewGpaName(e.target.value)}
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                />
-                <button onClick={addGpaEntry} className="w-full bg-[#008080] text-white py-3 rounded-lg hover:bg-[#006666] transition-colors font-semibold">
+                <div>
+                  <label htmlFor="semester-name" className="block text-sm font-medium text-gray-700 mb-1">
+                    Semester Name
+                  </label>
+                  <input
+                    id="semester-name"
+                    type="text"
+                    placeholder="e.g., 1st Semester"
+                    value={newGpaName}
+                    onChange={(e) => setNewGpaName(e.target.value)}
+                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  />
+                </div>
+                <button 
+                  onClick={addGpaEntry} 
+                  className="w-full bg-[#008080] text-white py-3 rounded-lg hover:bg-[#006666] transition-colors font-semibold"
+                >
                   Add GPA to History
                 </button>
               </div>
@@ -392,10 +889,18 @@ export default function Community() {
                 <ul className="space-y-2">
                   {gpaHistory.map((entry, idx) => (
                     <li key={idx} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                      <span className="font-medium">{entry.name}</span>
+                      <div>
+                        <span className="font-medium">{entry.name}</span>
+                        <span className="text-xs text-gray-500 ml-2">{entry.date}</span>
+                      </div>
                       <div className="flex items-center gap-3">
                         <span className="font-bold text-lg text-[#008080]">{entry.gpa.toFixed(2)}</span>
-                        <button onClick={() => removeGpaEntry(entry.name)} className="text-red-500 hover:text-red-700 font-medium text-sm">Remove</button>
+                        <button 
+                          onClick={() => removeGpaEntry(entry.name)} 
+                          className="text-red-500 hover:text-red-700 font-medium text-sm"
+                        >
+                          Remove
+                        </button>
                       </div>
                     </li>
                   ))}
@@ -422,14 +927,29 @@ export default function Community() {
                   <p className="text-sm text-gray-600 mb-1">Year</p>
                   <p className="font-semibold mb-4">{user.year}</p>
                   <div className="flex gap-2">
-                    <button onClick={() => setShowUniSelection(true)} className="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm font-medium">Change</button>
-                    <button onClick={handleLeaveCommunity} className="flex-1 bg-red-100 text-red-700 py-2 rounded-lg hover:bg-red-200 transition-colors text-sm font-medium">Leave</button>
+                    <button 
+                      onClick={() => setShowUniSelection(true)} 
+                      className="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm font-medium"
+                    >
+                      Change
+                    </button>
+                    <button 
+                      onClick={handleLeaveCommunity} 
+                      className="flex-1 bg-red-100 text-red-700 py-2 rounded-lg hover:bg-red-200 transition-colors text-sm font-medium"
+                    >
+                      Leave
+                    </button>
                   </div>
                 </div>
               ) : (
                 <div className="text-center">
                   <p className="text-gray-500 mb-4">You haven't joined a community yet.</p>
-                  <button onClick={() => setShowUniSelection(true)} className="w-full bg-[#008080] text-white py-2 rounded-lg hover:bg-[#006666] transition-colors font-semibold">Join a Community</button>
+                  <button 
+                    onClick={() => setShowUniSelection(true)} 
+                    className="w-full bg-[#008080] text-white py-2 rounded-lg hover:bg-[#006666] transition-colors font-semibold"
+                  >
+                    Join a Community
+                  </button>
                 </div>
               )}
             </div>
