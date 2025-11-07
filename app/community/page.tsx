@@ -488,6 +488,12 @@ export default function Community() {
     return calculateGPA(subjects);
   };
 
+  // Function to calculate and set the current GPA
+  const calculateAndSetGPA = () => {
+    const gpa = calculateSemesterGPA();
+    handleGpaCalculated(gpa);
+  };
+
   // --- Modal Rendering Logic ---
   const renderUniversitySelection = () => {
     const modalContent = () => {
@@ -840,12 +846,20 @@ export default function Community() {
                   
                   <div className="flex justify-between items-center mb-2">
                     <div className="font-semibold">Calculated GPA: {calculateSemesterGPA().toFixed(2)}</div>
-                    <button 
-                      onClick={saveSemesterData} 
-                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                    >
-                      Save Semester Data
-                    </button>
+                    <div className="flex gap-2">
+                      <button 
+                        onClick={calculateAndSetGPA} 
+                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                      >
+                        Calculate GPA
+                      </button>
+                      <button 
+                        onClick={saveSemesterData} 
+                        className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                      >
+                        Save Semester Data
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}
