@@ -12,6 +12,7 @@ import {
 } from "firebase/firestore";
 import { onAuthStateChanged } from "firebase/auth";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 interface GradePoint {
   grade: string;
@@ -585,8 +586,8 @@ export default function Community() {
               <p className="mt-1 text-sm text-gray-600">Track your GPA and see how you rank among your peers.</p>
             </div>
             <div className="text-right">
-              <p className="text-sm text-gray-600">Welcome,</p>
               <p className="text-lg font-semibold text-[#008080]">{user.email}</p>
+              <Link href="/login"><button className="bg-[#008080] px-4 py-2 rounded-lg text-white cursor-pointer hover:scale-105">Logout</button></Link>
             </div>
           </div>
         </div>
@@ -621,7 +622,7 @@ export default function Community() {
                 <h2 className="text-xl font-bold text-[#008080]">Grade Point Values</h2>
                 <button 
                   onClick={() => setEditGradePoints(!editGradePoints)} 
-                  className="px-4 py-2 bg-[#008080] text-white rounded-lg hover:bg-[#006666] transition-colors text-sm font-medium"
+                  className="px-4 py-2 bg-[#008080] text-white rounded-lg hover:bg-[#006666] transition-colors text-sm font-medium cursor-pointer"
                 >
                   {editGradePoints ? "Cancel" : "Edit"}
                 </button>
@@ -655,13 +656,13 @@ export default function Community() {
                   <div className="flex gap-2 mt-4">
                     <button 
                       onClick={saveGradePoints} 
-                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors cursor-pointer"
                     >
                       Save
                     </button>
                     <button 
                       onClick={resetGradePoints} 
-                      className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors"
+                      className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors cursor-pointer"
                     >
                       Reset to Default
                     </button>
@@ -687,7 +688,7 @@ export default function Community() {
               <div className="mb-4">
                 <button 
                   onClick={() => setShowAddData(!showAddData)} 
-                  className="w-full bg-[#008080] text-white py-2 rounded-lg hover:bg-[#006666] transition-colors font-semibold"
+                  className="w-full bg-[#008080] text-white py-2 rounded-lg hover:bg-[#006666] transition-colors font-semibold cursor-pointer"
                 >
                   Add Data
                 </button>
@@ -722,7 +723,7 @@ export default function Community() {
                     
                     <button 
                       onClick={() => setShowSemesterData(!showSemesterData)} 
-                      className="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition-colors font-semibold"
+                      className="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition-colors font-semibold cursor-pointer"
                     >
                       View Added Data
                     </button>
@@ -773,13 +774,13 @@ export default function Community() {
                             <div className="flex gap-1">
                               <button
                                 onClick={() => setEditingSubject(null)}
-                                className="px-2 py-1 bg-green-600 text-white rounded text-xs"
+                                className="px-2 py-1 bg-green-600 text-white rounded text-xs cursor-pointer"
                               >
                                 Save
                               </button>
                               <button
                                 onClick={() => deleteSubject(subject.id)}
-                                className="px-2 py-1 bg-red-600 text-white rounded text-xs"
+                                className="px-2 py-1 bg-red-600 text-white rounded text-xs cursor-pointer"
                               >
                                 Delete
                               </button>
@@ -793,13 +794,13 @@ export default function Community() {
                             <div className="flex gap-1">
                               <button
                                 onClick={() => setEditingSubject(subject.id)}
-                                className="px-2 py-1 bg-blue-600 text-white rounded text-xs"
+                                className="px-2 py-1 bg-blue-600 text-white rounded text-xs cursor-pointer"
                               >
                                 Edit
                               </button>
                               <button
                                 onClick={() => deleteSubject(subject.id)}
-                                className="px-2 py-1 bg-red-600 text-white rounded text-xs"
+                                className="px-2 py-1 bg-red-600 text-white rounded text-xs cursor-pointer"
                               >
                                 Delete
                               </button>
@@ -837,7 +838,7 @@ export default function Community() {
                       />
                       <button
                         onClick={addSubject}
-                        className="px-2 py-1 bg-green-600 text-white rounded text-xs"
+                        className="px-2 py-1 bg-green-600 text-white rounded text-xs cursor-pointer"
                       >
                         Add
                       </button>
@@ -849,13 +850,13 @@ export default function Community() {
                     <div className="flex gap-2">
                       <button 
                         onClick={calculateAndSetGPA} 
-                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer"
                       >
                         Calculate GPA
                       </button>
                       <button 
                         onClick={saveSemesterData} 
-                        className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                        className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors cursor-pointer"
                       >
                         Save Semester Data
                       </button>
@@ -889,7 +890,7 @@ export default function Community() {
                 </div>
                 <button 
                   onClick={addGpaEntry} 
-                  className="w-full bg-[#008080] text-white py-3 rounded-lg hover:bg-[#006666] transition-colors font-semibold"
+                  className="w-full bg-[#008080] text-white py-3 rounded-lg hover:bg-[#006666] transition-colors font-semibold cursor-pointer"
                 >
                   Add GPA to History
                 </button>
@@ -911,7 +912,7 @@ export default function Community() {
                         <span className="font-bold text-lg text-[#008080]">{entry.gpa.toFixed(2)}</span>
                         <button 
                           onClick={() => removeGpaEntry(entry.name)} 
-                          className="text-red-500 hover:text-red-700 font-medium text-sm"
+                          className="text-red-500 hover:text-red-700 font-medium text-sm cursor-pointer"
                         >
                           Remove
                         </button>
@@ -943,13 +944,13 @@ export default function Community() {
                   <div className="flex gap-2">
                     <button 
                       onClick={() => setShowUniSelection(true)} 
-                      className="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm font-medium"
+                      className="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm font-medium cursor-pointer"
                     >
                       Change
                     </button>
                     <button 
                       onClick={handleLeaveCommunity} 
-                      className="flex-1 bg-red-100 text-red-700 py-2 rounded-lg hover:bg-red-200 transition-colors text-sm font-medium"
+                      className="flex-1 bg-red-100 text-red-700 py-2 rounded-lg hover:bg-red-200 transition-colors text-sm font-medium cursor-pointer"
                     >
                       Leave
                     </button>
@@ -960,7 +961,7 @@ export default function Community() {
                   <p className="text-gray-500 mb-4">You haven't joined a community yet.</p>
                   <button 
                     onClick={() => setShowUniSelection(true)} 
-                    className="w-full bg-[#008080] text-white py-2 rounded-lg hover:bg-[#006666] transition-colors font-semibold"
+                    className="w-full bg-[#008080] text-white py-2 rounded-lg hover:bg-[#006666] transition-colors font-semibold cursor-pointer"
                   >
                     Join a Community
                   </button>
