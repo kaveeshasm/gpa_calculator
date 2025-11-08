@@ -26,6 +26,11 @@ interface Subject {
   credits: number;
 }
 
+interface Semester {
+  subjects: Subject[];
+  gpa: number;
+}
+
 interface SemesterData {
   [key: string]: Subject[];
 }
@@ -47,6 +52,8 @@ interface User {
   gpaHistory?: GPAEntry[];
   gradePoints?: GradePoint[];
   semesterData?: SemesterData;
+  numSemesters?: number;
+  yearWeights?: number[];
 }
 
 // Default grade point values
@@ -62,7 +69,7 @@ const defaultGradePoints: GradePoint[] = [
   { grade: "C-", point: 1.7 },
   { grade: "D+", point: 1.3 },
   { grade: "D", point: 1.0 },
-  { grade: "F", point: 0.0 },
+  { grade: "E", point: 0.0 },
 ];
 
 // University data
@@ -81,7 +88,7 @@ const universities = [
   { name: "Sabaragamuwa University of Sri Lanka", address: "P.O Box 02, Belihuloya. 70140 Sri Lanka" },
   { name: "Wayamba University of Sri Lanka", address: "Kuliyapitiya. Sri Lanka" },
   { name: "Uva Wellassa University", address: "2nd Mile Post, Passara Road, Badulla. 90000 Sri Lanka" },
-  { name: "University of the Visual & Performing Arts", address: "No 21, Albert Crescent, Colombo 07. Sri Lanka" },
+  { name: "University of Visual & Performing Arts", address: "No 21, Albert Crescent, Colombo 07. Sri Lanka" },
   { name: "Gampaha Wickramarachchi University of Indigenous Medicine", address: "Kandy Road, Yakkala. Sri Lanka" },
   { name: "Institute of Technology University of Moratuwa", address: "University of Moratuwa, Katubedda, Moratuwa. Sri Lanka." },
   { name: "University of Vauniya, Sri Lanka", address: "Pampaimadu, Vavuniya, Sri Lanka" }
@@ -139,6 +146,12 @@ export default function Community() {
   const [showSemesterData, setShowSemesterData] = useState(false);
   const [newSubject, setNewSubject] = useState({ name: "", grade: "A", credits: 3 });
   const [editingSubject, setEditingSubject] = useState<string | null>(null);
+  
+  // GPA Formula states
+  const [showGpaFormula, setShowGpaFormula] = useState(false);
+  const [numSemesters, setNumSemesters] = useState(4);
+  const [yearWeights, setYearWeights] = useState([1, 1, 1, 1]);
+  const [editGpaFormula, setEditGpaFormula] = useState(false);
 
   useEffect(() => {
     const unsubscribeAuth = onAuthStateChanged(auth, async (currentUser) => {
@@ -176,6 +189,15 @@ export default function Community() {
         if (userData.semesterData) {
           setSemesterData(userData.semesterData);
         }
+        
+        // Load GPA formula settings
+        if (userData.numSemesters) {
+          setNumSemesters(userData.numSemesters);
+        }
+        
+        if (userData.yearWeights) {
+          setYearWeights(userData.yearWeights);
+        }
 
       } catch (error) {
         console.error("Error loading user:", error);
@@ -211,10 +233,50 @@ export default function Community() {
 
   const userRank = leaderboard.findIndex((u) => u.email === user?.email) + 1;
 
-  const calculateFinalGPA = (list: GPAEntry[]) => {
+  // Updated calculateFinalGPA function with weighted calculation
+  const calculateFinalGPA = (list: GPAEntry[], numSemesters: number, weights: number[]) => {
     if (list.length === 0) return 0;
-    const total = list.reduce((sum, entry) => sum + entry.gpa, 0);
-    return parseFloat((total / list.length).toFixed(2));
+    
+    // Calculate year averages
+    const years = Math.ceil(list.length / 2); // Assuming 2 semesters per year
+    const yearAvgs = [];
+    
+    for (let y = 0; y < years; y++) {
+      const firstSem = y * 2;
+      const secondSem = firstSem + 1;
+      
+      let yearSum = 0;
+      let yearCount = 0;
+      
+      if (list[firstSem]) {
+        yearSum += list[firstSem].gpa;
+        yearCount++;
+      }
+      
+      if (list[secondSem]) {
+        yearSum += list[secondSem].gpa;
+        yearCount++;
+      }
+      
+      if (yearCount > 0) {
+        yearAvgs.push(yearSum / yearCount);
+      } else {
+        yearAvgs.push(0);
+      }
+    }
+    
+    // Calculate weighted final GPA
+    let num = 0;
+    let denom = 0;
+    
+    for (let i = 0; i < years && i < numSemesters; i++) {
+      if (yearAvgs[i] !== undefined) {
+        num += yearAvgs[i] * (weights[i] || 1);
+        denom += weights[i] || 1;
+      }
+    }
+    
+    return denom > 0 ? parseFloat((num / denom).toFixed(2)) : 0;
   };
 
   const calculateGPA = (subjects: Subject[]) => {
@@ -265,7 +327,7 @@ export default function Community() {
     const date = new Date().toLocaleDateString();
 
     const updatedList = [...gpaHistory, { name: newGpaName, gpa: currentGpa, date }];
-    const newFinalGPA = calculateFinalGPA(updatedList);
+    const newFinalGPA = calculateFinalGPA(updatedList, numSemesters, yearWeights);
 
     try {
       const userRef = doc(db, "users", user.id);
@@ -297,7 +359,7 @@ export default function Community() {
     setSuccess("");
     
     const updatedList = gpaHistory.filter((entry) => entry.name !== name);
-    const newFinalGPA = calculateFinalGPA(updatedList);
+    const newFinalGPA = calculateFinalGPA(updatedList, numSemesters, yearWeights);
 
     try {
       const userRef = doc(db, "users", user.id);
@@ -376,6 +438,43 @@ export default function Community() {
       console.error("❌ Failed to leave community:", error);
       setError("Failed to leave community. Please try again.");
     }
+  };
+
+  // GPA Formula functions
+  const saveGpaFormula = async () => {
+    if (!user?.id) return;
+    
+    try {
+      const userRef = doc(db, "users", user.id);
+      await updateDoc(userRef, {
+        numSemesters,
+        yearWeights,
+      });
+      
+      setUser({
+        ...user,
+        numSemesters,
+        yearWeights,
+      });
+      
+      setSuccess("GPA formula settings saved!");
+      setEditGpaFormula(false);
+      setTimeout(() => setSuccess(""), 3000);
+    } catch (error) {
+      console.error("❌ Failed to save GPA formula:", error);
+      setError("Failed to save GPA formula. Please try again.");
+    }
+  };
+
+  const resetGpaFormula = () => {
+    setNumSemesters(4);
+    setYearWeights([1, 1, 1, 1]);
+  };
+
+  const updateYearWeight = (index: number, value: number) => {
+    const updated = [...yearWeights];
+    updated[index] = value;
+    setYearWeights(updated);
   };
 
   // Grade points functions
@@ -586,8 +685,11 @@ export default function Community() {
               <p className="mt-1 text-sm text-gray-600">Track your GPA and see how you rank among your peers.</p>
             </div>
             <div className="text-right">
+              <p className="text-sm text-gray-600">Welcome,</p>
               <p className="text-lg font-semibold text-[#008080]">{user.email}</p>
-              <Link href="/login"><button className="bg-[#008080] px-4 py-2 rounded-lg text-white cursor-pointer hover:scale-105">Logout</button></Link>
+              <Link href="/login">
+                <button className="bg-[#008080] px-4 py-2 rounded-lg text-white cursor-pointer hover:scale-105">Logout</button>
+              </Link>
             </div>
           </div>
         </div>
@@ -965,6 +1067,74 @@ export default function Community() {
                   >
                     Join a Community
                   </button>
+                </div>
+              )}
+            </div>
+
+            {/* GPA Formula Card */}
+            <div className="bg-white shadow-lg rounded-xl p-6">
+              <div className="flex justify-between items-center mb-4 border-b pb-2">
+                <h2 className="text-xl font-bold text-[#008080]">GPA Formula</h2>
+                <button 
+                  onClick={() => setShowGpaFormula(!showGpaFormula)} 
+                  className="px-4 py-2 bg-[#008080] text-white rounded-lg hover:bg-[#006666] transition-colors text-sm font-medium cursor-pointer"
+                >
+                  {showGpaFormula ? "Cancel" : "Edit"}
+                </button>
+              </div>
+              
+              {showGpaFormula ? (
+                <div>
+                  <div className="mb-4">
+                    <div className="mb-4">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Number of Semesters</label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="10"
+                        value={numSemesters}
+                        onChange={(e) => setNumSemesters(Number(e.target.value))}
+                        className="w-full p-2 border border-gray-300 rounded"
+                      />
+                    </div>
+                    <div className="mb-4">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Year Weights</label>
+                      <div className="space-y-2">
+                        {Array.from({ length: numSemesters }).map((_, i) => (
+                          <div key={i} className="flex items-center gap-2">
+                            <span className="w-20">Year {i + 1}</span>
+                            <input
+                              type="number"
+                              step="0.1"
+                              min="0"
+                              value={yearWeights[i] || 1}
+                              onChange={(e) => updateYearWeight(i, Number(e.target.value))}
+                              className="flex-1 p-2 border border-gray-300 rounded"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex gap-2 mt-4">
+                    <button 
+                      onClick={resetGpaFormula}
+                      className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors cursor-pointer"
+                    >
+                      Reset to Default
+                    </button>
+                    <button 
+                      onClick={saveGpaFormula}
+                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors cursor-pointer"
+                    >
+                      Save
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-sm text-gray-600 mb-4">
+                  <p>Current GPA Formula: Weighted Average of Year Averages</p><br/>
+                  <p>Final GPA: {user.gpa.toFixed(2)}</p>
                 </div>
               )}
             </div>
