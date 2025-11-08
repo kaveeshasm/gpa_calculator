@@ -151,7 +151,6 @@ export default function Community() {
   const [showGpaFormula, setShowGpaFormula] = useState(false);
   const [numSemesters, setNumSemesters] = useState(4);
   const [yearWeights, setYearWeights] = useState([1, 1, 1, 1]);
-  const [editGpaFormula, setEditGpaFormula] = useState(false);
 
   useEffect(() => {
     const unsubscribeAuth = onAuthStateChanged(auth, async (currentUser) => {
@@ -458,7 +457,7 @@ export default function Community() {
       });
       
       setSuccess("GPA formula settings saved!");
-      setEditGpaFormula(false);
+      setShowGpaFormula(false);
       setTimeout(() => setSuccess(""), 3000);
     } catch (error) {
       console.error("❌ Failed to save GPA formula:", error);
@@ -592,6 +591,47 @@ export default function Community() {
   const calculateAndSetGPA = () => {
     const gpa = calculateSemesterGPA();
     handleGpaCalculated(gpa);
+  };
+
+  // Function to save semester data and add GPA to history
+  const saveSemesterDataAndAddToHistory = async () => {
+    if (!user?.id) return;
+    
+    // Calculate the GPA for the current semester
+    const gpa = calculateSemesterGPA();
+    
+    if (gpa === 0) {
+      setError("Cannot add GPA: No subjects or calculated GPA is 0.");
+      return;
+    }
+    
+    // Create a name for the GPA entry using year and semester
+    const gpaEntryName = `Year ${selectedAcademicYear}, Semester ${selectedSemester}`;
+    
+    // Create date string for the entry
+    const date = new Date().toLocaleDateString();
+
+    // Add the new GPA entry to history
+    const updatedList = [...gpaHistory, { name: gpaEntryName, gpa, date }];
+    const newFinalGPA = calculateFinalGPA(updatedList, numSemesters, yearWeights);
+
+    try {
+      const userRef = doc(db, "users", user.id);
+      await updateDoc(userRef, {
+        gpa: newFinalGPA,
+        gpaHistory: updatedList,
+      });
+
+      setGpaHistory(updatedList);
+      setUser({ ...user, gpa: newFinalGPA });
+      setSuccess("GPA added successfully!");
+      
+      // Clear success message after 3 seconds
+      setTimeout(() => setSuccess(""), 3000);
+    } catch (error) {
+      console.error("❌ Firestore update failed:", error);
+      setError("Failed to add GPA. Please try again.");
+    }
   };
 
   // --- Modal Rendering Logic ---
@@ -957,7 +997,7 @@ export default function Community() {
                         Calculate GPA
                       </button>
                       <button 
-                        onClick={saveSemesterData} 
+                        onClick={saveSemesterDataAndAddToHistory}
                         className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors cursor-pointer"
                       >
                         Save Semester Data
@@ -975,28 +1015,6 @@ export default function Community() {
                   </p>
                 </div>
               )}
-              
-              <div className="mt-6 space-y-3">
-                <div>
-                  <label htmlFor="semester-name" className="block text-sm font-medium text-gray-700 mb-1">
-                    Semester Name
-                  </label>
-                  <input
-                    id="semester-name"
-                    type="text"
-                    placeholder="e.g., 1st Semester"
-                    value={newGpaName}
-                    onChange={(e) => setNewGpaName(e.target.value)}
-                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                  />
-                </div>
-                <button 
-                  onClick={addGpaEntry} 
-                  className="w-full bg-[#008080] text-white py-3 rounded-lg hover:bg-[#006666] transition-colors font-semibold cursor-pointer"
-                >
-                  Add GPA to History
-                </button>
-              </div>
             </div>
 
             {/* GPA History Card */}
@@ -1071,6 +1089,45 @@ export default function Community() {
               )}
             </div>
 
+            {/* Leaderboard Card */}
+            <div className="bg-white shadow-lg rounded-xl p-6">
+              {user.university ? (
+                <>
+                  <div className="flex justify-between items-center mb-4 border-b pb-2">
+                    <h2 className="text-xl font-bold text-[#008080]">Leaderboard</h2>
+                    <span className="text-2xl font-bold text-teal-600">#{userRank}</span>
+                  </div>
+                  {leaderboard.length > 0 ? (
+                    <table className="w-full">
+                      <thead>
+                        <tr className="text-left text-sm text-gray-600">
+                          <th className="pb-2">Rank</th>
+                          <th className="pb-2">Email</th>
+                          <th className="pb-2 text-right">GPA</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {leaderboard.map((u, index) => (
+                          <tr key={u.id} className={`border-t ${u.email === user.email ? 'bg-teal-50 font-semibold' : ''}`}>
+                            <td className="py-3">{index + 1}</td>
+                            <td className="py-3">{u.email}</td>
+                            <td className="py-3 text-right font-bold">{u.gpa.toFixed(2)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  ) : (
+                    <p className="text-gray-500 text-center py-4">Be the first in your community to add a GPA!</p>
+                  )}
+                </>
+              ) : (
+                <div className="text-center">
+                  <h2 className="text-xl font-bold text-gray-400 mb-4">Leaderboard</h2>
+                  <p className="text-gray-500">Join a community to view its leaderboard.</p>
+                </div>
+              )}
+            </div>
+
             {/* GPA Formula Card */}
             <div className="bg-white shadow-lg rounded-xl p-6">
               <div className="flex justify-between items-center mb-4 border-b pb-2">
@@ -1133,47 +1190,8 @@ export default function Community() {
                 </div>
               ) : (
                 <div className="text-sm text-gray-600 mb-4">
-                  <p>Current GPA Formula: Weighted Average of Year Averages</p><br/>
+                  <p>Current GPA Formula: Weighted Average of Year Averages</p>
                   <p>Final GPA: {user.gpa.toFixed(2)}</p>
-                </div>
-              )}
-            </div>
-
-            {/* Leaderboard Card */}
-            <div className="bg-white shadow-lg rounded-xl p-6">
-              {user.university ? (
-                <>
-                  <div className="flex justify-between items-center mb-4 border-b pb-2">
-                    <h2 className="text-xl font-bold text-[#008080]">Leaderboard</h2>
-                    <span className="text-2xl font-bold text-teal-600">#{userRank}</span>
-                  </div>
-                  {leaderboard.length > 0 ? (
-                    <table className="w-full">
-                      <thead>
-                        <tr className="text-left text-sm text-gray-600">
-                          <th className="pb-2">Rank</th>
-                          <th className="pb-2">Email</th>
-                          <th className="pb-2 text-right">GPA</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {leaderboard.map((u, index) => (
-                          <tr key={u.id} className={`border-t ${u.email === user.email ? 'bg-teal-50 font-semibold' : ''}`}>
-                            <td className="py-3">{index + 1}</td>
-                            <td className="py-3">{u.email}</td>
-                            <td className="py-3 text-right font-bold">{u.gpa.toFixed(2)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  ) : (
-                    <p className="text-gray-500 text-center py-4">Be the first in your community to add a GPA!</p>
-                  )}
-                </>
-              ) : (
-                <div className="text-center">
-                  <h2 className="text-xl font-bold text-gray-400 mb-4">Leaderboard</h2>
-                  <p className="text-gray-500">Join a community to view its leaderboard.</p>
                 </div>
               )}
             </div>
