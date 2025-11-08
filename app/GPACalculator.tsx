@@ -80,11 +80,11 @@ export default function GPACalculator({ onGpaCalculated }: GPACalculatorProps) {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-6">
+    <div className="flex flex-col items-center justify-center min-h-screen p-6">
       <h1 className="text-4xl font-bold text-[#008080] mb-6">Calculate Your GPA</h1>
 
       {/* Grade Points Display */}
-      <div className="bg-white shadow-md rounded-2xl p-6 w-[42rem] mb-6">
+      <div className="bg-white shadow-lg rounded-2xl p-6 w-[42rem] mb-6">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold text-gray-700">
             Grade Point Values
@@ -118,7 +118,7 @@ export default function GPACalculator({ onGpaCalculated }: GPACalculatorProps) {
       </div>
 
       {/* Number of Subjects */}
-      <div className="bg-white shadow-md rounded-2xl p-6 w-full max-w-2xl mb-6">
+      <div className="bg-white shadow-lg rounded-2xl p-6 w-full max-w-2xl mb-6">
         <label className="block text-lg font-semibold text-gray-700 mb-2">
           Number of Subjects
         </label>
@@ -133,7 +133,7 @@ export default function GPACalculator({ onGpaCalculated }: GPACalculatorProps) {
 
       {/* Subject Inputs */}
       {subjects.length > 0 && (
-        <div className="bg-white shadow-md rounded-2xl p-6 w-full max-w-2xl mb-6">
+        <div className="bg-white shadow-lg rounded-2xl p-6 w-full max-w-2xl mb-6">
           <h2 className="text-xl font-semibold text-gray-700 mb-4">
             Enter Subject Details
           </h2>

@@ -20,8 +20,7 @@ export default function Home() {
   };
 
   return (
-    <div>
-      
+    <div className="h-screen bg-[url('/background.png')] bg-cover bg-center bg-no-repeat">
       <div className="absolute top-6 right-6">
         <Link href="/signup">
         <button className="bg-[#008080] text-white font-semibold px-5 py-2 rounded-xl shadow-md hover:bg-[#009999] hover:scale-105 transition">
@@ -29,12 +28,12 @@ export default function Home() {
         </button>
         </Link>
       </div>
-      <div className="flex flex-col items-center justify-center text-center bg-gray-50">
+      <div className="flex flex-col items-center justify-center text-center">
         <img src={GraduateHat.src} alt="Graduation Hat" className="w-32 h-32 mt-15" />
         <h1 className={`text-[5rem] text-[#008080] mb-4 ${archivoBlack.className}`}>
           GPA Calculator
         </h1>
-        <p className="text-lg text-gray-600 max-w-md mb-20">
+        <p className="text-lg text-black max-w-md mb-20">
           Easily calculate your GPA and keep track of your academic performance with our simple and accurate tool.
         </p>
         <button

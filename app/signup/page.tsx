@@ -4,6 +4,7 @@ import { auth, db } from "../firebaseConfig";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function Signup() {
   const [email, setEmail] = useState("");
@@ -30,7 +31,8 @@ export default function Signup() {
         <h1 className="text-2xl font-bold text-[#008080] mb-4">Join Your Community</h1>
         <input className="border rounded-lg w-full p-2 mb-3" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input type="password" className="border rounded-lg w-full p-2 mb-3" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        <button onClick={handleSignup} className="bg-[#008080] text-white w-full py-2 rounded-lg hover:scale-105 transition">Sign Up</button>
+        <button onClick={handleSignup} className="bg-[#008080] text-white w-full py-2 rounded-lg hover:scale-105 transition mb-[2.5rem]">Sign Up</button>
+        <div className="flex items-center justify-center"><span className="">Have an account?</span>&nbsp;<span className="text-[#008080]"><Link href="/login">Log in</Link></span></div>
       </div>
     </div>
   );
