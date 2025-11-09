@@ -151,6 +151,8 @@ export default function Community() {
   const [showGpaFormula, setShowGpaFormula] = useState(false);
   const [numSemesters, setNumSemesters] = useState(4);
   const [yearWeights, setYearWeights] = useState([1, 1, 1, 1]);
+  const [showCalculationDetails, setShowCalculationDetails] = useState(false);
+  const [yearAverages, setYearAverages] = useState<number[]>([]);
 
   useEffect(() => {
     const unsubscribeAuth = onAuthStateChanged(auth, async (currentUser) => {
@@ -264,6 +266,9 @@ export default function Community() {
       }
     }
     
+    // Store year averages for display
+    setYearAverages(yearAvgs);
+    
     // Calculate weighted final GPA
     let num = 0;
     let denom = 0;
@@ -275,7 +280,7 @@ export default function Community() {
       }
     }
     
-    return denom > 0 ? parseFloat((num / denom).toFixed(2)) : 0;
+    return denom > 0 ? parseFloat((num / denom).toFixed(3)) : 0;
   };
 
   const calculateGPA = (subjects: Subject[]) => {
@@ -292,7 +297,7 @@ export default function Community() {
       }
     });
     
-    return totalCredits > 0 ? parseFloat((totalPoints / totalCredits).toFixed(2)) : 0;
+    return totalCredits > 0 ? parseFloat((totalPoints / totalCredits).toFixed(3)) : 0;
   };
 
   const handleGpaCalculated = (gpa: number) => {
@@ -455,6 +460,10 @@ export default function Community() {
         numSemesters,
         yearWeights,
       });
+
+      const newFinalGPA = calculateFinalGPA(gpaHistory, numSemesters, yearWeights);
+      await updateDoc(userRef, { gpa: newFinalGPA });
+      setUser({ ...user, gpa: newFinalGPA });
       
       setSuccess("GPA formula settings saved!");
       setShowGpaFormula(false);
@@ -474,6 +483,25 @@ export default function Community() {
     const updated = [...yearWeights];
     updated[index] = value;
     setYearWeights(updated);
+  };
+
+  const recalculateFinalGPA = async () => {
+    if (!user?.id) return;
+    
+    // Recalculate the final GPA with current weights
+    const newFinalGPA = calculateFinalGPA(gpaHistory, numSemesters, yearWeights);
+    
+    try {
+      const userRef = doc(db, "users", user.id);
+      await updateDoc(userRef, { gpa: newFinalGPA });
+      
+      setUser({ ...user, gpa: newFinalGPA });
+      setSuccess("GPA recalculated successfully!");
+      setTimeout(() => setSuccess(""), 3000);
+    } catch (error) {
+      console.error("❌ Failed to recalculate GPA:", error);
+      setError("Failed to recalculate GPA. Please try again.");
+    }
   };
 
   // Grade points functions
@@ -987,7 +1015,7 @@ export default function Community() {
                   </div>
                   
                   <div className="flex justify-between items-center mb-2">
-                    <div className="font-semibold text-black">Calculated GPA: {calculateSemesterGPA().toFixed(2)}</div>
+                    <div className="font-semibold text-black">Calculated GPA: {calculateSemesterGPA().toFixed(3)}</div>
                     <div className="flex gap-2">
                       <button 
                         onClick={calculateAndSetGPA} 
@@ -1010,7 +1038,7 @@ export default function Community() {
               {gpaCalculated && (
                 <div className="mt-4 p-4 bg-teal-50 rounded-lg border border-teal-200">
                   <p className="text-center text-lg font-semibold text-[#008080]">
-                    Calculated GPA: <span className="text-2xl">{currentGpa.toFixed(2)}</span>
+                    Calculated GPA: <span className="text-2xl">{currentGpa.toFixed(3)}</span>
                   </p>
                 </div>
               )}
@@ -1028,7 +1056,7 @@ export default function Community() {
                         <span className="text-xs text-gray-500 ml-2 text-black">{entry.date}</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="font-bold text-lg text-[#008080]">{entry.gpa.toFixed(2)}</span>
+                        <span className="font-bold text-lg text-[#008080]">{entry.gpa.toFixed(3)}</span>
                         <button 
                           onClick={() => removeGpaEntry(entry.name)} 
                           className="text-red-500 hover:text-red-700 font-medium text-sm cursor-pointer"
@@ -1110,7 +1138,7 @@ export default function Community() {
                           <tr key={u.id} className={`border-t ${u.email === user.email ? 'bg-teal-50 font-semibold' : ''}`}>
                             <td className="py-3 text-black">{index + 1}</td>
                             <td className="py-3 text-black">{u.email}</td>
-                            <td className="py-3 text-right font-bold text-black">{u.gpa.toFixed(2)}</td>
+                            <td className="py-3 text-right font-bold text-black">{u.gpa.toFixed(3)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1143,13 +1171,28 @@ export default function Community() {
                 <div>
                   <div className="mb-4">
                     <div className="mb-4">
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Number of Semesters</label>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Number of Years</label>
                       <input
                         type="number"
                         min="1"
                         max="10"
                         value={numSemesters}
-                        onChange={(e) => setNumSemesters(Number(e.target.value))}
+                        onChange={(e) => {
+                          const newNumYears = Number(e.target.value);
+                          setNumSemesters(newNumYears);
+                          // Ensure yearWeights array matches the new number of years
+                          if (newNumYears > yearWeights.length) {
+                            // Add more weights if needed
+                            const newWeights = [...yearWeights];
+                            for (let i = yearWeights.length; i < newNumYears; i++) {
+                              newWeights.push(1); // Default weight of 1
+                            }
+                            setYearWeights(newWeights);
+                          } else if (newNumYears < yearWeights.length) {
+                            // Truncate weights if needed
+                            setYearWeights(yearWeights.slice(0, newNumYears));
+                          }
+                        }}
                         className="w-full p-2 border border-gray-300 rounded"
                       />
                     </div>
@@ -1164,7 +1207,15 @@ export default function Community() {
                               step="0.1"
                               min="0"
                               value={yearWeights[i] || 1}
-                              onChange={(e) => updateYearWeight(i, Number(e.target.value))}
+                              onChange={(e) => {
+                                const newWeights = [...yearWeights];
+                                // Ensure the array is long enough
+                                while (newWeights.length <= i) {
+                                  newWeights.push(1);
+                                }
+                                newWeights[i] = Number(e.target.value);
+                                setYearWeights(newWeights);
+                              }}
                               className="flex-1 p-2 border border-gray-300 rounded"
                             />
                           </div>
@@ -1185,12 +1236,58 @@ export default function Community() {
                     >
                       Save
                     </button>
+                    <button 
+                      onClick={recalculateFinalGPA}
+                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer"
+                    >
+                      Recalculate GPA
+                    </button>
                   </div>
                 </div>
               ) : (
                 <div className="text-sm text-gray-600 mb-4">
                   <p>Current GPA Formula: Weighted Average of Year Averages</p>
-                  <p>Final GPA: {user.gpa.toFixed(2)}</p>
+                  <p>Final GPA: {user.gpa.toFixed(3)}</p>
+                  <div className="mt-2">
+                    <p className="font-medium">Current Year Weights:</p>
+                    {yearWeights.map((weight, i) => (
+                      <span key={i} className="mr-2">
+                        Year {i + 1}: {weight}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              
+              {/* Calculation Details */}
+              {yearAverages.length > 0 && (
+                <div className="mt-4 p-3 bg-gray-50 rounded-lg">
+                  <div className="flex justify-between items-center mb-2">
+                    <h3 className="font-medium text-gray-700">Calculation Details</h3>
+                    <button 
+                      onClick={() => setShowCalculationDetails(!showCalculationDetails)} 
+                      className="text-sm text-[#008080] hover:text-[#006666] cursor-pointer"
+                    >
+                      {showCalculationDetails ? "Hide" : "Show"}
+                    </button>
+                  </div>
+                  
+                  {showCalculationDetails && (
+                    <div className="mt-2 space-y-1 text-sm">
+                      <div className="font-medium">Year Averages:</div>
+                      {yearAverages.map((avg, i) => (
+                        <div key={i} className="flex justify-between">
+                          <span>Year {i + 1}:</span>
+                          <span className="font-medium">{avg.toFixed(3)}</span>
+                        </div>
+                      ))}
+                      <div className="font-medium mt-2">Weights:</div>
+                      <div className="flex justify-between">
+                        <span>Weights:</span>
+                        <span className="font-medium">{yearWeights.slice(0, yearAverages.length).join(", ")}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
