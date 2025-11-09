@@ -280,7 +280,7 @@ export default function Community() {
       }
     }
     
-    return denom > 0 ? parseFloat((num / denom).toFixed(3)) : 0;
+    return denom > 0 ? parseFloat((num / denom).toFixed(2)) : 0;
   };
 
   const calculateGPA = (subjects: Subject[]) => {
@@ -297,7 +297,7 @@ export default function Community() {
       }
     });
     
-    return totalCredits > 0 ? parseFloat((totalPoints / totalCredits).toFixed(3)) : 0;
+    return totalCredits > 0 ? parseFloat((totalPoints / totalCredits).toFixed(2)) : 0;
   };
 
   const handleGpaCalculated = (gpa: number) => {
@@ -718,7 +718,7 @@ export default function Community() {
               <p className="text-sm text-gray-600 mb-4">{selectedDegree}</p>
               <div className="grid grid-cols-2 gap-4">
                 {years.map((year) => (
-                  <div key={year} onClick={() => { setSelectedYear(year); saveUserSelections(); }} className="p-4 border rounded-lg hover:bg-teal-50 cursor-pointer transition-colors border-teal-200 text-center">
+                  <div key={year} onClick={() => {setSelectedYear(year); setSelectionStep(4); saveUserSelections(); }} className="p-4 border rounded-lg hover:bg-teal-50 cursor-pointer transition-colors border-teal-200 text-center">
                     <h3 className="font-semibold text-[#008080]">{year}</h3>
                   </div>
                 ))}
@@ -749,7 +749,7 @@ export default function Community() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Community Dashboard</h1>
+              <h1 className="text-3xl font-bold font-[bebasNeue] text-gray-900">Community Dashboard</h1>
               <p className="mt-1 text-sm text-gray-600">Track your GPA and see how you rank among your peers.</p>
             </div>
             <div className="text-right">
@@ -786,7 +786,7 @@ export default function Community() {
           {/* Left Column: GPA Management */}
           <div className="lg:col-span-2 space-y-6">
             {/* Grade Points Card */}
-            <div className="bg-white shadow-lg rounded-xl p-6">
+            <div className="bg-white shadow-lg rounded-xl p-6 border-4 border-solid border-[#DAA520]">
               <div className="flex justify-between items-center mb-4 border-b pb-2">
                 <h2 className="text-xl font-bold text-[#008080]">Grade Point Values</h2>
                 <button 
@@ -892,7 +892,7 @@ export default function Community() {
                     
                     <button 
                       onClick={() => setShowSemesterData(!showSemesterData)} 
-                      className="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition-colors font-semibold cursor-pointer"
+                      className="w-full bg-[#008080] text-white py-2 rounded-lg hover:bg-teal-700 transition-colors font-semibold cursor-pointer"
                     >
                       View Added Data
                     </button>
@@ -963,13 +963,13 @@ export default function Community() {
                             <div className="flex gap-1">
                               <button
                                 onClick={() => setEditingSubject(subject.id)}
-                                className="px-2 py-1 bg-blue-600 text-white rounded text-xs cursor-pointer"
+                                className="px-2 py-1 bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors rounded text-xs cursor-pointer"
                               >
                                 Edit
                               </button>
                               <button
                                 onClick={() => deleteSubject(subject.id)}
-                                className="px-2 py-1 bg-red-600 text-white rounded text-xs cursor-pointer"
+                                className="px-2 py-1 bg-red-100 text-red-700 hover:bg-red-200 transition-colors rounded text-xs cursor-pointer"
                               >
                                 Delete
                               </button>
@@ -1007,7 +1007,7 @@ export default function Community() {
                       />
                       <button
                         onClick={addSubject}
-                        className="px-2 py-1 bg-green-600 text-white rounded text-xs cursor-pointer"
+                        className="px-2 py-1 bg-[#DAA520] text-white rounded text-xs cursor-pointer"
                       >
                         Add
                       </button>
@@ -1015,17 +1015,17 @@ export default function Community() {
                   </div>
                   
                   <div className="flex justify-between items-center mb-2">
-                    <div className="font-semibold text-black">Calculated GPA: {calculateSemesterGPA().toFixed(3)}</div>
+                    <div className="font-semibold text-black">Calculated GPA: {calculateSemesterGPA().toFixed(2)}</div>
                     <div className="flex gap-2">
                       <button 
                         onClick={calculateAndSetGPA} 
-                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-lg bg-[#008080] text-white hover:bg-teal-700 transition-colors cursor-pointer"
                       >
                         Calculate GPA
                       </button>
                       <button 
                         onClick={saveSemesterDataAndAddToHistory}
-                        className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors cursor-pointer"
+                        className="px-4 py-2 bg-[#008080] text-white hover:bg-teal-700 rounded-lg transition-colors cursor-pointer"
                       >
                         Save Semester Data
                       </button>
@@ -1038,7 +1038,7 @@ export default function Community() {
               {gpaCalculated && (
                 <div className="mt-4 p-4 bg-teal-50 rounded-lg border border-teal-200">
                   <p className="text-center text-lg font-semibold text-[#008080]">
-                    Calculated GPA: <span className="text-2xl">{currentGpa.toFixed(3)}</span>
+                    Calculated GPA: <span className="text-2xl">{currentGpa.toFixed(2)}</span>
                   </p>
                 </div>
               )}
@@ -1056,7 +1056,7 @@ export default function Community() {
                         <span className="text-xs text-gray-500 ml-2 text-black">{entry.date}</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="font-bold text-lg text-[#008080]">{entry.gpa.toFixed(3)}</span>
+                        <span className="font-bold text-lg text-[#008080]">{entry.gpa.toFixed(2)}</span>
                         <button 
                           onClick={() => removeGpaEntry(entry.name)} 
                           className="text-red-500 hover:text-red-700 font-medium text-sm cursor-pointer"
@@ -1138,7 +1138,7 @@ export default function Community() {
                           <tr key={u.id} className={`border-t ${u.email === user.email ? 'bg-teal-50 font-semibold' : ''}`}>
                             <td className="py-3 text-black">{index + 1}</td>
                             <td className="py-3 text-black">{u.email}</td>
-                            <td className="py-3 text-right font-bold text-black">{u.gpa.toFixed(3)}</td>
+                            <td className="py-3 text-right font-bold text-black">{u.gpa.toFixed(2)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1193,7 +1193,7 @@ export default function Community() {
                             setYearWeights(yearWeights.slice(0, newNumYears));
                           }
                         }}
-                        className="w-full p-2 border border-gray-300 rounded"
+                        className="w-full p-2 border border-gray-300 rounded text-black"
                       />
                     </div>
                     <div className="mb-4">
@@ -1201,7 +1201,7 @@ export default function Community() {
                       <div className="space-y-2">
                         {Array.from({ length: numSemesters }).map((_, i) => (
                           <div key={i} className="flex items-center gap-2">
-                            <span className="w-20">Year {i + 1}</span>
+                            <span className="w-20 text-black">Year {i + 1}</span>
                             <input
                               type="number"
                               step="0.1"
@@ -1216,7 +1216,7 @@ export default function Community() {
                                 newWeights[i] = Number(e.target.value);
                                 setYearWeights(newWeights);
                               }}
-                              className="flex-1 p-2 border border-gray-300 rounded"
+                              className="flex-1 p-2 border border-gray-300 rounded text-black"
                             />
                           </div>
                         ))}
@@ -1226,33 +1226,33 @@ export default function Community() {
                   <div className="flex gap-2 mt-4">
                     <button 
                       onClick={resetGpaFormula}
-                      className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors cursor-pointer"
+                      className="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors cursor-pointer"
                     >
                       Reset to Default
                     </button>
                     <button 
                       onClick={saveGpaFormula}
-                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors cursor-pointer"
+                      className="px-4 py-2 rounded-lg bg-[#008080] text-white hover:bg-[#006666] transition-colors cursor-pointer"
                     >
                       Save
                     </button>
                     <button 
                       onClick={recalculateFinalGPA}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer"
+                      className="px-4 py-2 rounded-lg bg-[#008080] text-white hover:bg-[#006666] transition-colors cursor-pointer"
                     >
                       Recalculate GPA
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="text-sm text-gray-600 mb-4">
-                  <p>Current GPA Formula: Weighted Average of Year Averages</p>
-                  <p>Final GPA: {user.gpa.toFixed(3)}</p>
+                <div className="text-sm text-black mb-4">
+                  <p>Current GPA Formula: <span className="font-bold">Weighted Average of Year Averages</span></p><br/>
+                  <p>Final GPA: <span className="font-bold">{user.gpa.toFixed(2)}</span></p>
                   <div className="mt-2">
                     <p className="font-medium">Current Year Weights:</p>
                     {yearWeights.map((weight, i) => (
                       <span key={i} className="mr-2">
-                        Year {i + 1}: {weight}
+                        Year {i + 1}: <span className="font-bold">{weight}</span><br/>
                       </span>
                     ))}
                   </div>
@@ -1278,7 +1278,7 @@ export default function Community() {
                       {yearAverages.map((avg, i) => (
                         <div key={i} className="flex justify-between">
                           <span>Year {i + 1}:</span>
-                          <span className="font-medium">{avg.toFixed(3)}</span>
+                          <span className="font-medium">{avg.toFixed(2)}</span>
                         </div>
                       ))}
                       <div className="font-medium mt-2">Weights:</div>

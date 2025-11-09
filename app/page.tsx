@@ -23,19 +23,19 @@ export default function Home() {
     <div className="h-screen bg-[url('/background.png')] bg-cover bg-center bg-no-repeat">
       <div className="absolute top-6 right-6">
         <Link href="/signup">
-        <button className="bg-[#008080] text-white font-semibold px-5 py-2 rounded-xl shadow-md hover:bg-[#009999] hover:scale-105 transition">
+        <button className="bg-[#008080] text-white font-semibold px-5 py-2  rounded-xl shadow-md hover:bg-[#009999] hover:scale-105 transition">
           Join Your Community
         </button>
         </Link>
       </div>
       <div className="flex flex-col items-center justify-center text-center">
-        <img src={GraduateHat.src} alt="Graduation Hat" className="w-32 h-32 mt-15" />
-        <h1 className={`text-[5rem] text-[#008080] mb-4 ${archivoBlack.className}`}>
-          GPA Calculator
+        <img src={GraduateHat.src} alt="Graduation Hat" className="w-32 h-32 mt-15 animate-bounce" />
+        <h1 className={`text-[2.3rem] lg:text-[5rem] text-[#008080] mb-4 ${archivoBlack.className}`}>
+          GPA+
         </h1>
-        <p className="text-lg text-black max-w-md mb-20">
-          Easily calculate your GPA and keep track of your academic performance with our simple and accurate tool.
-        </p>
+          <p className="text-lg text-black font-bold max-w-md mb-20">
+            Easily calculate your GPA and keep track of your academic performance with our simple andaccurate tool.
+          </p>
         <button
           onClick={scrollToCalculator}
           className="bg-[#008080] text-white text-[2rem] px-12 py-2 rounded-full shadow-md hover:bg-[#009999] hover:scale-105 transition duration-300 mb-[7.1rem]"
