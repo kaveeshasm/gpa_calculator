@@ -725,7 +725,6 @@ export default function Community() {
               <p className="mt-1 text-sm text-gray-600">Track your GPA and see how you rank among your peers.</p>
             </div>
             <div className="text-right">
-              <p className="text-sm text-gray-600">Welcome,</p>
               <p className="text-lg font-semibold text-[#008080]">{user.email}</p>
               <Link href="/login">
                 <button className="bg-[#008080] px-4 py-2 rounded-lg text-white cursor-pointer hover:scale-105">Logout</button>
@@ -782,7 +781,7 @@ export default function Community() {
                         type="text"
                         value={gp.grade}
                         onChange={(e) => updateGradePoint(index, 'grade', e.target.value)}
-                        className="p-2 border border-gray-300 rounded"
+                        className="p-2 border border-gray-300 rounded text-black"
                       />
                       <input
                         type="number"
@@ -791,7 +790,7 @@ export default function Community() {
                         max="4"
                         value={gp.point}
                         onChange={(e) => updateGradePoint(index, 'point', e.target.value)}
-                        className="p-2 border border-gray-300 rounded"
+                        className="p-2 border border-gray-300 rounded text-black"
                       />
                     </div>
                   ))}
@@ -813,8 +812,8 @@ export default function Community() {
               ) : (
                 <div className="grid grid-cols-2 gap-2">
                   {gradePoints.map((gp, index) => (
-                    <div key={index} className="flex justify-between p-2 border-b">
-                      <span className="font-medium">{gp.grade}</span>
+                    <div key={index} className="flex justify-between p-2 border-b text-black">
+                      <span className="font-medium text-black">{gp.grade}</span>
                       <span>{gp.point}</span>
                     </div>
                   ))}
@@ -843,7 +842,7 @@ export default function Community() {
                         <select 
                           value={selectedAcademicYear} 
                           onChange={(e) => setSelectedAcademicYear(e.target.value)}
-                          className="w-full p-2 border border-gray-300 rounded"
+                          className="w-full p-2 border border-gray-300 rounded text-black"
                         >
                           {[1, 2, 3, 4, 5].map(year => (
                             <option key={year} value={year}>Year {year}</option>
@@ -855,7 +854,7 @@ export default function Community() {
                         <select 
                           value={selectedSemester} 
                           onChange={(e) => setSelectedSemester(e.target.value)}
-                          className="w-full p-2 border border-gray-300 rounded"
+                          className="w-full p-2 border border-gray-300 rounded text-black"
                         >
                           <option value="1">Semester 1</option>
                           <option value="2">Semester 2</option>
@@ -876,14 +875,14 @@ export default function Community() {
               {/* Semester Data Table */}
               {showSemesterData && (
                 <div className="mb-4 p-4 bg-gray-50 rounded-lg">
-                  <h3 className="font-semibold text-lg mb-2">Year {selectedAcademicYear}, Semester {selectedSemester}</h3>
+                  <h3 className="font-semibold text-lg mb-2 text-black">Year {selectedAcademicYear}, Semester {selectedSemester}</h3>
                   
                   <div className="mb-4">
-                    <div className="grid grid-cols-4 gap-2 mb-2">
-                      <div className="font-semibold text-gray-700">Subject Name</div>
-                      <div className="font-semibold text-gray-700">Grade</div>
-                      <div className="font-semibold text-gray-700">Credits</div>
-                      <div className="font-semibold text-gray-700">Actions</div>
+                    <div className="grid grid-cols-4 gap-2 mb-2 text-black">
+                      <div className="font-semibold text-black">Subject Name</div>
+                      <div className="font-semibold text-black">Grade</div>
+                      <div className="font-semibold text-black">Credits</div>
+                      <div className="font-semibold text-black">Actions</div>
                     </div>
                     
                     {getCurrentSemesterData().map(subject => (
@@ -894,12 +893,12 @@ export default function Community() {
                               type="text"
                               value={subject.name}
                               onChange={(e) => updateSubject(subject.id, 'name', e.target.value)}
-                              className="p-1 border border-gray-300 rounded"
+                              className="p-1 border border-gray-300 rounded text-black"
                             />
                             <select
                               value={subject.grade}
                               onChange={(e) => updateSubject(subject.id, 'grade', e.target.value)}
-                              className="p-1 border border-gray-300 rounded"
+                              className="p-1 border border-gray-300 rounded text-black"
                             >
                               {gradePoints.map(gp => (
                                 <option key={gp.grade} value={gp.grade}>{gp.grade}</option>
@@ -911,7 +910,7 @@ export default function Community() {
                               max="10"
                               value={subject.credits}
                               onChange={(e) => updateSubject(subject.id, 'credits', e.target.value)}
-                              className="p-1 border border-gray-300 rounded"
+                              className="p-1 border border-gray-300 rounded text-black"
                             />
                             <div className="flex gap-1">
                               <button
@@ -930,9 +929,9 @@ export default function Community() {
                           </>
                         ) : (
                           <>
-                            <div className="p-1">{subject.name}</div>
-                            <div className="p-1">{subject.grade}</div>
-                            <div className="p-1">{subject.credits}</div>
+                            <div className="p-1 text-black">{subject.name}</div>
+                            <div className="p-1 text-black">{subject.grade}</div>
+                            <div className="p-1 text-black">{subject.credits}</div>
                             <div className="flex gap-1">
                               <button
                                 onClick={() => setEditingSubject(subject.id)}
@@ -959,12 +958,12 @@ export default function Community() {
                         placeholder="Subject name"
                         value={newSubject.name}
                         onChange={(e) => setNewSubject({...newSubject, name: e.target.value})}
-                        className="p-1 border border-gray-300 rounded"
+                        className="p-1 border border-gray-300 rounded text-black"
                       />
                       <select
                         value={newSubject.grade}
                         onChange={(e) => setNewSubject({...newSubject, grade: e.target.value})}
-                        className="p-1 border border-gray-300 rounded"
+                        className="p-1 border border-gray-300 rounded text-black"
                       >
                         {gradePoints.map(gp => (
                           <option key={gp.grade} value={gp.grade}>{gp.grade}</option>
@@ -976,7 +975,7 @@ export default function Community() {
                         max="10"
                         value={newSubject.credits}
                         onChange={(e) => setNewSubject({...newSubject, credits: Number(e.target.value)})}
-                        className="p-1 border border-gray-300 rounded"
+                        className="p-1 border border-gray-300 rounded text-black"
                       />
                       <button
                         onClick={addSubject}
@@ -988,7 +987,7 @@ export default function Community() {
                   </div>
                   
                   <div className="flex justify-between items-center mb-2">
-                    <div className="font-semibold">Calculated GPA: {calculateSemesterGPA().toFixed(2)}</div>
+                    <div className="font-semibold text-black">Calculated GPA: {calculateSemesterGPA().toFixed(2)}</div>
                     <div className="flex gap-2">
                       <button 
                         onClick={calculateAndSetGPA} 
@@ -1025,8 +1024,8 @@ export default function Community() {
                   {gpaHistory.map((entry, idx) => (
                     <li key={idx} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
                       <div>
-                        <span className="font-medium">{entry.name}</span>
-                        <span className="text-xs text-gray-500 ml-2">{entry.date}</span>
+                        <span className="font-medium text-black">{entry.name}</span>
+                        <span className="text-xs text-gray-500 ml-2 text-black">{entry.date}</span>
                       </div>
                       <div className="flex items-center gap-3">
                         <span className="font-bold text-lg text-[#008080]">{entry.gpa.toFixed(2)}</span>
@@ -1054,13 +1053,13 @@ export default function Community() {
               {user.university ? (
                 <div>
                   <p className="text-sm text-gray-600 mb-1">University</p>
-                  <p className="font-semibold mb-3">{user.university}</p>
+                  <p className="font-semibold mb-3 text-black">{user.university}</p>
                   <p className="text-sm text-gray-600 mb-1">Faculty</p>
-                  <p className="font-semibold mb-3">{user.faculty}</p>
+                  <p className="font-semibold mb-3 text-black">{user.faculty}</p>
                   <p className="text-sm text-gray-600 mb-1">Degree</p>
-                  <p className="font-semibold mb-3">{user.degree}</p>
+                  <p className="font-semibold mb-3 text-black">{user.degree}</p>
                   <p className="text-sm text-gray-600 mb-1">Year</p>
-                  <p className="font-semibold mb-4">{user.year}</p>
+                  <p className="font-semibold mb-4 text-black">{user.year}</p>
                   <div className="flex gap-2">
                     <button 
                       onClick={() => setShowUniSelection(true)} 
@@ -1109,9 +1108,9 @@ export default function Community() {
                       <tbody>
                         {leaderboard.map((u, index) => (
                           <tr key={u.id} className={`border-t ${u.email === user.email ? 'bg-teal-50 font-semibold' : ''}`}>
-                            <td className="py-3">{index + 1}</td>
-                            <td className="py-3">{u.email}</td>
-                            <td className="py-3 text-right font-bold">{u.gpa.toFixed(2)}</td>
+                            <td className="py-3 text-black">{index + 1}</td>
+                            <td className="py-3 text-black">{u.email}</td>
+                            <td className="py-3 text-right font-bold text-black">{u.gpa.toFixed(2)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1131,7 +1130,7 @@ export default function Community() {
             {/* GPA Formula Card */}
             <div className="bg-white shadow-lg rounded-xl p-6">
               <div className="flex justify-between items-center mb-4 border-b pb-2">
-                <h2 className="text-xl font-bold text-[#008080]">GPA Formula</h2>
+                <h2 className="text-xl font-bold text-[#008080]">Calculate Your Final GPA</h2>
                 <button 
                   onClick={() => setShowGpaFormula(!showGpaFormula)} 
                   className="px-4 py-2 bg-[#008080] text-white rounded-lg hover:bg-[#006666] transition-colors text-sm font-medium cursor-pointer"

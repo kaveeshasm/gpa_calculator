@@ -125,7 +125,7 @@ export default function GPACalculator({ onGpaCalculated }: GPACalculatorProps) {
         <input
           type="number"
           min="1"
-          className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#008080]"
+          className="w-full border rounded-lg px-3 py-2 text-black focus:ring-2 focus:ring-[#008080]"
           value={numSubjects}
           onChange={handleSubjectCount}
         />
@@ -145,7 +145,7 @@ export default function GPACalculator({ onGpaCalculated }: GPACalculatorProps) {
               <input
                 type="text"
                 placeholder="Subject Name"
-                className="col-span-2 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#008080]"
+                className="col-span-2 border rounded-lg px-3 py-2 text-black focus:ring-2 focus:ring-[#008080]"
                 value={subj.name}
                 onChange={(e) =>
                   handleSubjectChange(index, "name", e.target.value)
@@ -154,14 +154,14 @@ export default function GPACalculator({ onGpaCalculated }: GPACalculatorProps) {
               <input
                 type="number"
                 placeholder="Credits"
-                className="border rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#008080]"
+                className="border rounded-lg px-3 py-2 text-black focus:ring-2 focus:ring-[#008080]"
                 value={subj.credits}
                 onChange={(e) =>
                   handleSubjectChange(index, "credits", e.target.value)
                 }
               />
               <select
-                className="border rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#008080]"
+                className="border rounded-lg px-3 py-2 text-black focus:ring-2 focus:ring-[#008080]"
                 value={subj.grade}
                 onChange={(e) =>
                   handleSubjectChange(index, "grade", e.target.value)

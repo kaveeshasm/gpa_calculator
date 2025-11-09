@@ -33,14 +33,14 @@ export default function Login() {
       <div className="bg-white shadow-md rounded-2xl p-8 w-full max-w-md">
         <h1 className="text-2xl font-bold text-[#008080] mb-4">Login</h1>
         <input 
-          className="border rounded-lg w-full p-2 mb-3" 
+          className="border rounded-lg w-full text-black p-2 mb-3" 
           placeholder="Email" 
           value={email} 
           onChange={(e) => setEmail(e.target.value)} 
         />
         <input 
           type="password" 
-          className="border rounded-lg w-full p-2 mb-3" 
+          className="border rounded-lg w-full text-black p-2 mb-3" 
           placeholder="Password" 
           value={password} 
           onChange={(e) => setPassword(e.target.value)} 
