@@ -26,9 +26,7 @@ body {
   cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' height='64' width='64'><text  font-size='56' y='48'>🎓</text></svg>"), auto;
 }
 
-button {
-  cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' height='64' width='64'><text  font-size='56' y='48'>🎓</text></svg>"), pointer;
-}
+
 
 
 
