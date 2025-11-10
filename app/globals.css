@@ -26,9 +26,9 @@ body {
   cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' height='38.4' width='38.4'><text  font-size='33.6' y='28.8'>🎓</text></svg>"), auto;
 }
 
-
-
-
+button, Link{
+  cursor: pointer;
+}
 
 
 

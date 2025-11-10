@@ -3,6 +3,7 @@ import { Archivo_Black } from "next/font/google";
 import GraduateHat from "./graduation-hat.png";
 import GPACalculator from "./GPACalculator";
 import Link from "next/link";
+import Logo from "../public/logo.png"
 
 const archivoBlack = Archivo_Black({
   subsets: ["latin"],
@@ -21,15 +22,21 @@ export default function Home() {
 
   return (
     <div className="h-screen bg-[url('/background.png')] bg-cover bg-center bg-no-repeat">
-      <div className="absolute top-6 right-6">
-        <Link href="/signup">
-        <button className="bg-[#008080] text-white font-semibold px-5 py-2  rounded-xl shadow-md hover:bg-[#009999] hover:scale-105 transition">
+      <div className="absolute top-6 left-0 w-full flex justify-between px-6">
+      <div>
+        <img src={Logo.src} alt="Logo" className="w-[4rem] h-[4rem] lg:w-[7rem] lg:h-[7rem] ml-[0.5rem] lg:ml-[2rem]" />
+      </div>
+
+      <Link href="/signup">
+        <button className="bg-[#008080] text-white font-semibold px-2.5 py-1 lg:px-5 lg:py-2 rounded-xl shadow-md hover:bg-[#009999] hover:scale-105 transition">
           Join Your Community
         </button>
-        </Link>
-      </div>
+      </Link>
+    </div>
+
+
       <div className="flex flex-col items-center justify-center text-center">
-        <img src={GraduateHat.src} alt="Graduation Hat" className="w-32 h-32 mt-15 animate-bounce" />
+        <img src={GraduateHat.src} alt="Graduation Hat" className="w-32 h-32 mt-18 lg:mt-15 animate-bounce" />
         <h1 className={`text-[2.3rem] lg:text-[5rem] text-[#008080] mb-4 ${archivoBlack.className}`}>
           GPA+
         </h1>
@@ -38,7 +45,7 @@ export default function Home() {
           </p>
         <button
           onClick={scrollToCalculator}
-          className="bg-[#008080] text-white text-[2rem] px-12 py-2 rounded-full shadow-md hover:bg-[#009999] hover:scale-105 transition duration-300 mb-[7.1rem]"
+          className="bg-[#008080] text-white text-[2rem] px-12 py-2 rounded-full shadow-md hover:bg-[#009999] hover:scale-105 transition duration-300 mb-[17.8rem] lg:mb-[7.1rem]"
         >
           Start
         </button>

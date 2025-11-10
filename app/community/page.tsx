@@ -13,6 +13,7 @@ import {
 import { onAuthStateChanged } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Logo from "../../public/logo.png"
 
 interface GradePoint {
   grade: string;
@@ -802,16 +803,21 @@ export default function Community() {
     <div className="min-h-screen bg-gray-100">
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-3xl font-bold font-[bebasNeue] text-gray-900">Community Dashboard</h1>
-              <p className="mt-1 text-sm text-gray-600">Track your GPA and see how you rank among your peers.</p>
+            <div className="flex items-center">
+              <div>
+                <img src={Logo.src} alt="Logo" className="w-[3.5rem] h-[3.5rem] lg:w-[7rem] lg:h-[7rem] mr-[1rem]" />
+              </div>
+              <div>
+              <h1 className="text-[0.7rem] lg:text-3xl font-bold font-[bebasNeue] text-gray-900">Community Dashboard</h1>
+              <p className="text-[0.5rem] mt-1 lg:text-sm text-gray-600">Track your GPA and see how you rank among your peers.</p>
+              </div>
             </div>
             <div className="text-right">
-              <p className="text-lg font-semibold text-[#008080]">{user.email}</p>
+              <p className="text-[0.5rem] lg:text-lg font-semibold text-[#008080]">{user.email}</p>
               <Link href="/login">
-                <button className="bg-[#008080] px-4 py-2 rounded-lg text-white cursor-pointer hover:scale-105">Logout</button>
+                <button className="px-1 py-0.5 bg-[#008080] lg:px-4 lg:py-2 rounded-lg text-white cursor-pointer hover:scale-105">Logout</button>
               </Link>
             </div>
           </div>

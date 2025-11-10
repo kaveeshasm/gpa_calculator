@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebaseConfig";
 import { useRouter } from "next/navigation";
+import Logo from "../../public/logo.png"
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -29,7 +30,10 @@ export default function Login() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
+    <div className="flex flex-col items-center min-h-screen bg-gray-50">
+      <div className="mt-[3rem]">
+        <img src={Logo.src} alt="Logo" className="w-[10rem] h-[10rem] mb-[4rem]" />
+      </div>
       <div className="bg-white shadow-md rounded-2xl p-8 w-full max-w-md">
         <h1 className="text-2xl font-bold text-[#008080] mb-4">Login</h1>
         <input 

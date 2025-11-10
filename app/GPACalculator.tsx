@@ -110,7 +110,7 @@ export default function GPACalculator({ onGpaCalculated }: GPACalculatorProps) {
                 <input
                   type="number"
                   step="0.01"
-                  className="w-12 sm:w-16 lg:w-20 border rounded-lg text-center px-1 sm:px-2 py-1 text-sm focus:ring-2 focus:ring-[#008080]"
+                  className="w-12 sm:w-16 lg:w-20 border rounded-lg text-center px-1 sm:px-2 py-1 text-sm focus:ring-2 focus:ring-[#008080] text-black"
                   value={gpaValues[grade]}
                   onChange={(e) => handleGpaValueChange(grade, e.target.value)}
                 />

@@ -5,6 +5,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Logo from "../../public/logo.png"
 
 export default function Signup() {
   const [email, setEmail] = useState("");
@@ -26,7 +27,10 @@ export default function Signup() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
+    <div className="flex flex-col items-center min-h-screen bg-gray-50">
+      <div className="mt-[2rem]">
+        <img src={Logo.src} alt="Logo" className="w-[10rem] h-[10rem] mb-[4rem]" />
+      </div>
       <div className="bg-white shadow-md rounded-2xl p-8 w-full max-w-md">
         <h1 className="text-2xl font-bold text-[#008080] mb-4">Join Your Community</h1>
         <input className="border rounded-lg w-full text-black p-2 mb-3" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
