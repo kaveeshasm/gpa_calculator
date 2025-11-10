@@ -39,6 +39,8 @@ interface GPAEntry {
   name: string;
   gpa: number;
   date: string;
+  year?: number;
+  semester?: number;
 }
 
 interface User {
@@ -173,7 +175,12 @@ export default function Community() {
         const userDoc = snapshot.docs[0];
         const userData = userDoc.data() as User;
         setUser({ ...userData, id: userDoc.id });
-        setGpaHistory(userData.gpaHistory || []);
+        
+        // Sort GPA history by year and semester
+        if (userData.gpaHistory && userData.gpaHistory.length > 0) {
+          const sortedHistory = sortGpaHistory(userData.gpaHistory);
+          setGpaHistory(sortedHistory);
+        }
         
         // Set selection states from user data to pre-fill the modal
         setSelectedUniversity(userData.university || "");
@@ -234,33 +241,59 @@ export default function Community() {
 
   const userRank = leaderboard.findIndex((u) => u.email === user?.email) + 1;
 
+  // Helper function to sort GPA history by year and semester
+  const sortGpaHistory = (history: GPAEntry[]) => {
+    return history.sort((a, b) => {
+      // Extract year and semester from the name
+      const aMatch = a.name.match(/Year (\d+), Semester (\d+)/);
+      const bMatch = b.name.match(/Year (\d+), Semester (\d+)/);
+      
+      if (aMatch && bMatch) {
+        const aYear = parseInt(aMatch[1]);
+        const aSemester = parseInt(aMatch[2]);
+        const bYear = parseInt(bMatch[1]);
+        const bSemester = parseInt(bMatch[2]);
+        
+        // First sort by year, then by semester
+        if (aYear !== bYear) {
+          return aYear - bYear;
+        }
+        return aSemester - bSemester;
+      }
+      
+      // If the pattern doesn't match, sort by name
+      return a.name.localeCompare(b.name);
+    });
+  };
+
   // Updated calculateFinalGPA function with weighted calculation
   const calculateFinalGPA = (list: GPAEntry[], numSemesters: number, weights: number[]) => {
     if (list.length === 0) return 0;
     
+    // Sort the list to ensure correct order
+    const sortedList = sortGpaHistory(list);
+    
+    // Group GPAs by year
+    const yearGroups: { [key: number]: number[] } = {};
+    
+    sortedList.forEach(entry => {
+      const match = entry.name.match(/Year (\d+), Semester (\d+)/);
+      if (match) {
+        const year = parseInt(match[1]);
+        if (!yearGroups[year]) {
+          yearGroups[year] = [];
+        }
+        yearGroups[year].push(entry.gpa);
+      }
+    });
+    
     // Calculate year averages
-    const years = Math.ceil(list.length / 2); // Assuming 2 semesters per year
     const yearAvgs = [];
     
-    for (let y = 0; y < years; y++) {
-      const firstSem = y * 2;
-      const secondSem = firstSem + 1;
-      
-      let yearSum = 0;
-      let yearCount = 0;
-      
-      if (list[firstSem]) {
-        yearSum += list[firstSem].gpa;
-        yearCount++;
-      }
-      
-      if (list[secondSem]) {
-        yearSum += list[secondSem].gpa;
-        yearCount++;
-      }
-      
-      if (yearCount > 0) {
-        yearAvgs.push(yearSum / yearCount);
+    for (let y = 1; y <= numSemesters; y++) {
+      if (yearGroups[y] && yearGroups[y].length > 0) {
+        const sum = yearGroups[y].reduce((acc, gpa) => acc + gpa, 0);
+        yearAvgs.push(sum / yearGroups[y].length);
       } else {
         yearAvgs.push(0);
       }
@@ -273,8 +306,8 @@ export default function Community() {
     let num = 0;
     let denom = 0;
     
-    for (let i = 0; i < years && i < numSemesters; i++) {
-      if (yearAvgs[i] !== undefined) {
+    for (let i = 0; i < numSemesters; i++) {
+      if (yearAvgs[i] !== undefined && yearAvgs[i] > 0) {
         num += yearAvgs[i] * (weights[i] || 1);
         denom += weights[i] || 1;
       }
@@ -331,16 +364,18 @@ export default function Community() {
     const date = new Date().toLocaleDateString();
 
     const updatedList = [...gpaHistory, { name: newGpaName, gpa: currentGpa, date }];
-    const newFinalGPA = calculateFinalGPA(updatedList, numSemesters, yearWeights);
+    // Sort the updated list
+    const sortedList = sortGpaHistory(updatedList);
+    const newFinalGPA = calculateFinalGPA(sortedList, numSemesters, yearWeights);
 
     try {
       const userRef = doc(db, "users", user.id);
       await updateDoc(userRef, {
         gpa: newFinalGPA,
-        gpaHistory: updatedList,
+        gpaHistory: sortedList,
       });
 
-      setGpaHistory(updatedList);
+      setGpaHistory(sortedList);
       setUser({ ...user, gpa: newFinalGPA });
       setNewGpaName("");
       setCurrentGpa(0);
@@ -639,26 +674,47 @@ export default function Community() {
     // Create date string for the entry
     const date = new Date().toLocaleDateString();
 
-    // Add the new GPA entry to history
-    const updatedList = [...gpaHistory, { name: gpaEntryName, gpa, date }];
-    const newFinalGPA = calculateFinalGPA(updatedList, numSemesters, yearWeights);
+    // Check if an entry for this semester already exists
+    const existingEntryIndex = gpaHistory.findIndex(
+      entry => entry.name === gpaEntryName
+    );
+    
+    let updatedList: GPAEntry[];
+    
+    if (existingEntryIndex !== -1) {
+      // Update the existing entry
+      updatedList = [...gpaHistory];
+      updatedList[existingEntryIndex] = {
+        ...updatedList[existingEntryIndex],
+        gpa: gpa,
+        date: date
+      };
+      setSuccess("GPA updated successfully!");
+    } else {
+      // Add a new entry
+      updatedList = [...gpaHistory, { name: gpaEntryName, gpa, date }];
+      setSuccess("GPA added successfully!");
+    }
+    
+    // Sort the updated list
+    const sortedList = sortGpaHistory(updatedList);
+    const newFinalGPA = calculateFinalGPA(sortedList, numSemesters, yearWeights);
 
     try {
       const userRef = doc(db, "users", user.id);
       await updateDoc(userRef, {
         gpa: newFinalGPA,
-        gpaHistory: updatedList,
+        gpaHistory: sortedList,
       });
 
-      setGpaHistory(updatedList);
+      setGpaHistory(sortedList);
       setUser({ ...user, gpa: newFinalGPA });
-      setSuccess("GPA added successfully!");
       
       // Clear success message after 3 seconds
       setTimeout(() => setSuccess(""), 3000);
     } catch (error) {
       console.error("❌ Firestore update failed:", error);
-      setError("Failed to add GPA. Please try again.");
+      setError("Failed to add/update GPA. Please try again.");
     }
   };
 
