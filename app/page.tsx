@@ -28,7 +28,7 @@ export default function Home() {
       </div>
 
       <Link href="/signup">
-        <button className="bg-[#008080] text-white font-semibold px-2.5 py-1 lg:px-5 lg:py-2 rounded-xl shadow-md hover:bg-[#009999] hover:scale-105 transition">
+        <button className="bg-[#008080] text-white font-semibold px-1.5 py-0.6 lg:px-5 lg:py-2 rounded-xl shadow-md hover:bg-[#009999] hover:scale-105 transition">
           Join Your Community
         </button>
       </Link>
@@ -41,7 +41,7 @@ export default function Home() {
           GPA+
         </h1>
           <p className="text-lg text-black font-bold max-w-md mb-20">
-            Easily calculate your GPA and keep track of your academic performance with our simple andaccurate tool.
+            Easily calculate your GPA and keep track of your academic performance with our simple and accurate tool.
           </p>
         <button
           onClick={scrollToCalculator}
