@@ -28,7 +28,7 @@ export default function Home() {
       </div>
 
       <Link href="/signup">
-        <button className="bg-[#008080] text-white font-semibold px-1.5 py-0.6 lg:px-5 lg:py-2 rounded-xl shadow-md hover:bg-[#009999] hover:scale-105 transition">
+        <button className="bg-[#008080] p-1 text-white font-semibold px-1.5 py-0.6 lg:px-5 lg:py-2 rounded-xl shadow-md hover:bg-[#009999] hover:scale-105 transition">
           Join Your Community
         </button>
       </Link>
