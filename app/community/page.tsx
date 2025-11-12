@@ -10,10 +10,11 @@ import {
   where,
   onSnapshot,
 } from "firebase/firestore";
-import { onAuthStateChanged } from "firebase/auth";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Logo from "../../public/logo.png"
+import Logo from "../../public/logo.png";
+
 
 interface GradePoint {
   grade: string;
@@ -120,6 +121,7 @@ const degrees: { [key: string]: string[] } = {
   ]
 };
 
+
 export default function Community() {
   const [user, setUser] = useState<User | null>(null);
   const [leaderboard, setLeaderboard] = useState<User[]>([]);
@@ -169,7 +171,7 @@ export default function Community() {
         const snapshot = await getDocs(userQuery);
 
         if (snapshot.empty) {
-          console.error("❌ No user found in Firestore.");
+          console.error("❌ No user found in store.");
           return;
         }
 
@@ -386,7 +388,7 @@ export default function Community() {
       // Clear success message after 3 seconds
       setTimeout(() => setSuccess(""), 3000);
     } catch (error) {
-      console.error("❌ Firestore update failed:", error);
+      console.error("❌ store update failed:", error);
       setError("Failed to add GPA. Please try again.");
     }
   };
@@ -714,8 +716,17 @@ export default function Community() {
       // Clear success message after 3 seconds
       setTimeout(() => setSuccess(""), 3000);
     } catch (error) {
-      console.error("❌ Firestore update failed:", error);
+      console.error("❌ store update failed:", error);
       setError("Failed to add/update GPA. Please try again.");
+    }
+  };
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      console.log('User signed out');
+      router.push('/'); // Redirect to login after sign out
+    } catch (error) {
+      console.error('Sign out error:', error);
     }
   };
 
@@ -768,7 +779,7 @@ export default function Community() {
             </>
           );
         case 3: // Year
-          const years = ["1st Year", "2nd Year", "3rd Year", "4th Year"];
+          const years = ["2019/2020", "2020/2021", "2021/2022", "2022/2023", "2023/2024", "2024/2025"];
           return (
             <>
               <h2 className="text-2xl font-bold text-[#008080] mb-2">Select Your Academic Year</h2>
