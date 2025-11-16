@@ -112,12 +112,61 @@ const faculties: { [key: string]: string[] } = {
   ]
 };
 
-// Degree programs for Faculty of Computing (example)
+// Degree programs for faculties (example)
 const degrees: { [key: string]: string[] } = {
   "Faculty of Computing": [
-    "Computing and Information System",
-    "Software Engineering",
-    "Data Science"
+    "Bachelor of Science Honours Computing and Information System",
+    "Bachelor of Science Honours Information System",
+    "Bachelor of Science Honours Software Engineering",
+    "Bachelor of Science Honours Data Science"
+  ],
+  "Faculty of Social Sciences & Languages": [
+    "Bachelor of Arts Honors in Economics",
+    "Bachelor of Arts Honors in Statistics",
+    "Bachelor of Arts Honors in Information and Communication Technology (Offered in English Medium Only)",
+    "Teaching English as a Second Language (ESL)",
+    "Bachelor of Arts Honors in Geography",
+    "Bachelor of Arts Honors in Sinhala",
+    "Bachelor of Arts Honors in Tamil",
+    "Bachelor of Arts Honors in English",
+    "Bachelor of Arts Honors in German",
+    "Bachelor of Arts Honors in Japanese",
+    "Bachelor of Arts Honors in Chinese",
+    "Bachelor of Arts Honors in Hindi",
+    "Bachelor of Arts Honors in Translation Studies",
+    "Bachelor of Arts Honors in Political Science",
+    "Bachelor of Arts Honors in Sociology"
+  ],
+  "Faculty of Applied Sciences": [
+    "Bachelor of Science Honours Degree in Food Science and Technology",
+    "Bachelor of Science (Applied Sciences) in Environmental Sciences and Natural Resource Management",
+    "Bachelor of Science Honours Degree in Environmental Sciences and Natural Resource Management",
+    "Bachelor of Science (Applied Sciences) in Physical Sciences",
+    "Bachelor of Science Honours Degree in Applied Physics",
+    "Bachelor of Science Honours Degree in Chemical Technology",
+    "Bachelor of Science Honours Degree in Computer Science and Technology",
+    "Bachelor of Science Honours Degree in Physical Education",
+    "Bachelor of Science Honours Degree in Sport Sciences and Management"
+  ],
+  "Faculty of Geomatics": [
+    "Bachelor of Science Honours in Surveying Sciences in Surveying & Geodesy",
+    "Bachelor of Science Honours in Surveying Sciences in Land Management",
+    "Bachelor of Science Honours in Surveying Sciences in Hydrographic Surveying",
+    "Bachelor of Science Honours in Surveying Sciences in Remote Sensing",
+    "Bachelor of Science Honours in Surveying Sciences in Geographic Information System"
+  ],
+  "Faculty of Management Studies": [
+    "Bachelor of Science Honours in Financial Management", 
+    "Bachelor of Science Honours in Banking & Insurance",
+    "Bachelor of Science Honours in Business Management",
+    "Bachelor of Science Honours in Tourism Management",  
+    "Bachelor of Science Honours in Hospitality Management",  
+    "Bachelor of Science Honours in EcoBusiness Management",
+    "Bachelor of Science Honours in Marketing Management"
+  ],
+  "Faculty of Technology": [
+    "Bacholer of Biosystems Technology Honours degree",
+    "Bacholer of Engineering Technology Honours degree"  
   ]
 };
 
