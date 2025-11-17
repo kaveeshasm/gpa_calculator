@@ -244,6 +244,16 @@ const degrees: { [key: string]: string[] } = {
   "University of Colombo:Faculty of Medicine": [
     "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
     "Bachelor of Science in Physiotherapy"
+  ],
+  "University of Colombo:Faculty of Management & Finance": [
+    "Bachelors of Business Administration Honours in Accounting",
+    "Bachelors of Business Administration Honours in Business Economics",
+    "Bachelors of Business Administration Honours in Finance",
+    "Bachelors of Business Administration Honours in Human Resources Management",
+    "Bachelors of Business Administration Honours in International Business",
+    "Bachelors of Business Administration Honours",
+    "Bachelors of Business Administration Honours in Marketing",
+    "Bachelors of Business Administration Honours in Hospitality & Leisure Management"
   ]
 };
 
