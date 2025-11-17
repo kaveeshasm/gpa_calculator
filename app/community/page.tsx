@@ -128,13 +128,13 @@ const faculties: { [key: string]: string[] } = {
 
 // Degree programs for faculties (example)
 const degrees: { [key: string]: string[] } = {
-  "Faculty of Computing": [
+  "Sabaragamuwa University of Sri Lanka:Faculty of Computing": [
     "Bachelor of Science Honours Computing and Information System",
     "Bachelor of Science Honours Information System",
     "Bachelor of Science Honours Software Engineering",
     "Bachelor of Science Honours Data Science"
   ],
-  "Faculty of Social Sciences & Languages": [
+  "Sabaragamuwa University of Sri Lanka:Faculty of Social Sciences & Languages": [
     "Bachelor of Arts Honors in Economics",
     "Bachelor of Arts Honors in Statistics",
     "Bachelor of Arts Honors in Information and Communication Technology (Offered in English Medium Only)",
@@ -151,7 +151,7 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Arts Honors in Political Science",
     "Bachelor of Arts Honors in Sociology"
   ],
-  "Faculty of Applied Sciences": [
+  "Sabaragamuwa University of Sri Lanka:Faculty of Applied Sciences": [
     "Bachelor of Science Honours Degree in Food Science and Technology",
     "Bachelor of Science (Applied Sciences) in Environmental Sciences and Natural Resource Management",
     "Bachelor of Science Honours Degree in Environmental Sciences and Natural Resource Management",
@@ -162,14 +162,14 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Science Honours Degree in Physical Education",
     "Bachelor of Science Honours Degree in Sport Sciences and Management"
   ],
-  "Faculty of Geomatics": [
+  "Sabaragamuwa University of Sri Lanka:Faculty of Geomatics": [
     "Bachelor of Science Honours in Surveying Sciences in Surveying & Geodesy",
     "Bachelor of Science Honours in Surveying Sciences in Land Management",
     "Bachelor of Science Honours in Surveying Sciences in Hydrographic Surveying",
     "Bachelor of Science Honours in Surveying Sciences in Remote Sensing",
     "Bachelor of Science Honours in Surveying Sciences in Geographic Information System"
   ],
-  "Faculty of Management Studies": [
+  "Sabaragamuwa University of Sri Lanka:Faculty of Management Studies": [
     "Bachelor of Science Honours in Financial Management", 
     "Bachelor of Science Honours in Banking & Insurance",
     "Bachelor of Science Honours in Business Management",
@@ -178,7 +178,7 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Science Honours in EcoBusiness Management",
     "Bachelor of Science Honours in Marketing Management"
   ],
-  "Faculty of Technology": [
+  "Sabaragamuwa University of Sri Lanka:Faculty of Technology": [
     "Bacholer of Biosystems Technology Honours degree",
     "Bacholer of Engineering Technology Honours degree"  
   ]
