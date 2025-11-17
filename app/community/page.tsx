@@ -181,6 +181,11 @@ const degrees: { [key: string]: string[] } = {
   "Sabaragamuwa University of Sri Lanka:Faculty of Technology": [
     "Bacholer of Biosystems Technology Honours degree",
     "Bacholer of Engineering Technology Honours degree"  
+  ],
+  "University of Colombo:University of Colombo School of Computing (UCSC)": [
+    "Bachelor of Science Honours in Computer Science", 
+    "Bachelor of Science Honours in Software Engineering", 
+    "Bachelor of Science Honours in Information Systems" 
   ]
 };
 
