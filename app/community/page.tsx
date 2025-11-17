@@ -237,6 +237,9 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Science in Mathematics",
     "Bachelor of Science in Science and Management",
     "Bachelor of Science in Medical Imaging Technology"
+  ],
+  "University of Colombo:Faculty of Nursing": [
+    "Bachelor of Science in Nursing"
   ]
 };
 
