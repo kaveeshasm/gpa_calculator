@@ -254,6 +254,9 @@ const degrees: { [key: string]: string[] } = {
     "Bachelors of Business Administration Honours",
     "Bachelors of Business Administration Honours in Marketing",
     "Bachelors of Business Administration Honours in Hospitality & Leisure Management"
+  ],
+  "University of Colombo:Faculty of Law": [
+    "Bachelor of Laws"
   ]
 };
 
