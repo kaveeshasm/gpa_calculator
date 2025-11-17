@@ -240,6 +240,10 @@ const degrees: { [key: string]: string[] } = {
   ],
   "University of Colombo:Faculty of Nursing": [
     "Bachelor of Science in Nursing"
+  ],
+  "University of Colombo:Faculty of Medicine": [
+    "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+    "Bachelor of Science in Physiotherapy"
   ]
 };
 
