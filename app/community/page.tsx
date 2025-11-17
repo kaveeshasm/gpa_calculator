@@ -109,6 +109,20 @@ const faculties: { [key: string]: string[] } = {
     "Faculty of Social Sciences & Languages",
     "Faculty of Technology",
     "Faculty of Computing"
+  ],
+  "University of Colombo": [
+    "University of Colombo School of Computing (UCSC)",
+    "Sri Palee Campus (SPC)",
+    "Faculty of Arts",
+    "Faculty of Education",
+    "Faculty of Graduate Studies",
+    "Faculty of Indigenous Medicine",
+    "Faculty of Law",
+    "Faculty of Management & Finance",
+    "Faculty of Medicine",
+    "Faculty of Nursing", 
+    "Faculty of Science", 
+    "Faculty of Technology"
   ]
 };
 
