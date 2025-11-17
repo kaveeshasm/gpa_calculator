@@ -186,6 +186,12 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Science Honours in Computer Science", 
     "Bachelor of Science Honours in Software Engineering", 
     "Bachelor of Science Honours in Information Systems" 
+  ],
+  "University Of Colombo:Faculty of Technology": [
+    "Bachelor of Biosystems Technology Honours in Agriculture",
+    "Bachelor of Biosystems Technology Honours in Environmental Technology",
+    "Bachelor of Engineering Technology Honours in Instrumentation and Automation",
+    "Bachelor of Information and Communication Technology Honours"
   ]
 };
 
