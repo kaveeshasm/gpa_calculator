@@ -123,6 +123,9 @@ const faculties: { [key: string]: string[] } = {
     "Faculty of Nursing", 
     "Faculty of Science", 
     "Faculty of Technology"
+  ],
+  "University of Moratuwa": [
+    "Faculty of Architecture"
   ]
 };
 
@@ -264,6 +267,14 @@ const degrees: { [key: string]: string[] } = {
   ],
   "University of Colombo:Faculty of Education": [
     "Bachelor of Education (Special) Degree"
+  ],
+  "University of Moratuwa:Faculty of Architecture": [
+    "Honours Degree of Bachelor of Architecture",
+    "Honours Degree of Bachelor of Landscape Architecture",
+    "Honours Degree of Bachelor of Design",
+    "Honours Degree of Bachelor of Science in Quantity Surveying",
+    "Honours Degree of Bachelor of Science in Facilities Management",
+    "Honours Degree of Bachelor of Science in Town & Country Planning"
   ]
 };
 
