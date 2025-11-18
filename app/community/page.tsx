@@ -261,6 +261,9 @@ const degrees: { [key: string]: string[] } = {
   "University of Colombo:Faculty of Indigenous Medicine": [
     "Bachelor of Ayurveda Medicine and Surgery (BAMS)",
     "Bachelor of Unani Medicine and Surgery (BUMS)"
+  ],
+  "University of Colombo:Faculty of Education": [
+    "Bachelor of Education (Special) Degree"
   ]
 };
 
