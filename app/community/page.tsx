@@ -286,6 +286,9 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Science Honours in Information Technology and Management",
     "Bachelor of Science Honours in Artificial Intelligence"
   ],
+  "University of Moratuwa:Faculty of Engineering": [
+    "Bachelor of Science Honours in Engineering",
+  ],
   
 };
 
