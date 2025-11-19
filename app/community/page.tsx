@@ -108,7 +108,8 @@ const faculties: { [key: string]: string[] } = {
     "Faculty of Medicine",
     "Faculty of Social Sciences & Languages",
     "Faculty of Technology",
-    "Faculty of Computing"
+    "Faculty of Computing",
+    "Faculty of Graduate Studies"
   ],
   "University of Colombo": [
     "University of Colombo School of Computing (UCSC)",
@@ -189,6 +190,12 @@ const degrees: { [key: string]: string[] } = {
   "Sabaragamuwa University of Sri Lanka:Faculty of Technology": [
     "Bacholer of Biosystems Technology Honours degree",
     "Bacholer of Engineering Technology Honours degree"  
+  ],
+  "Sabaragamuwa University of Sri Lanka:Faculty of Graduate Studies": [
+
+  ],
+  "Sabaragamuwa University of Sri Lanka:Faculty of Medicine": [
+    "Bachelor of Medicine and Bachelor of Surgery (MBBS)"
   ],
   "University of Colombo:University of Colombo School of Computing (UCSC)": [
     "Bachelor of Science Honours in Computer Science", 
@@ -298,7 +305,7 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Medicine and Bachelor of Surgery (MBBS)"
   ],
   "University of Moratuwa:Faculty of Graduate Studies": [
-    
+
   ]
 };
 
