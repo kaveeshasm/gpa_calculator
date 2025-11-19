@@ -125,7 +125,12 @@ const faculties: { [key: string]: string[] } = {
     "Faculty of Technology"
   ],
   "University of Moratuwa": [
-    "Faculty of Architecture"
+    "Faculty of Architecture",
+    "Faculty of Engineering",
+    "Faculty of Information Technology",
+    "Faculty of Business",
+    "Faculty of Graduate Studies",
+    "Faculty of Medicine"
   ]
 };
 
@@ -275,7 +280,13 @@ const degrees: { [key: string]: string[] } = {
     "Honours Degree of Bachelor of Science in Quantity Surveying",
     "Honours Degree of Bachelor of Science in Facilities Management",
     "Honours Degree of Bachelor of Science in Town & Country Planning"
-  ]
+  ],
+  "University of Moratuwa:Faculty of Information Technology": [
+    "Bachelor of Science Honours in Information Technology",
+    "Bachelor of Science Honours in Information Technology and Management",
+    "Bachelor of Science Honours in Artificial Intelligence"
+  ],
+  
 };
 
 
