@@ -289,7 +289,17 @@ const degrees: { [key: string]: string[] } = {
   "University of Moratuwa:Faculty of Engineering": [
     "Bachelor of Science Honours in Engineering",
   ],
-  
+  "University of Moratuwa:Faculty of Business": [
+    "Bachelor of Business Science Honours in Business Analytics",
+    "Bachelor of Business Science Honours in Financial Service Management",
+    "Bachelor of Business Science Honours in Business Process Management"
+  ],
+  "University of Moratuwa:Faculty of Medicine": [
+    "Bachelor of Medicine and Bachelor of Surgery (MBBS)"
+  ],
+  "University of Moratuwa:Faculty of Graduate Studies": [
+    
+  ]
 };
 
 
