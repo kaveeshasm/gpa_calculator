@@ -132,6 +132,18 @@ const faculties: { [key: string]: string[] } = {
     "Faculty of Business",
     "Faculty of Graduate Studies",
     "Faculty of Medicine"
+  ],
+  "University Of Ruhuna": [
+    "Faculty of Agriculture",
+    "Faculty of Allied Health Science",
+    "Faculty of Engineering",
+    "Faculty of Fisheries and Marine Sciences & Technology",
+    "Faculty of Graduate Studies",
+    "Faculty of Humanities and Social Sciences",
+    "Faculty of Management and Finance",
+    "Faculty of Medicine",
+    "Faculty of Science",
+    "Faculty of Technology"
   ]
 };
 
@@ -196,6 +208,9 @@ const degrees: { [key: string]: string[] } = {
   ],
   "Sabaragamuwa University of Sri Lanka:Faculty of Medicine": [
     "Bachelor of Medicine and Bachelor of Surgery (MBBS)"
+  ],
+  "Sabaragamuwa University of Sri Lanka:Faculty of Agricultural Sciences": [
+
   ],
   "University of Colombo:University of Colombo School of Computing (UCSC)": [
     "Bachelor of Science Honours in Computer Science", 
@@ -279,6 +294,15 @@ const degrees: { [key: string]: string[] } = {
   ],
   "University of Colombo:Faculty of Education": [
     "Bachelor of Education (Special) Degree"
+  ],
+  "University of Colombo:Sri Palee Campus (SPC)": [
+    
+  ],
+  "University of Colombo:Faculty of Art": [
+    
+  ],
+  "University of Colombo:Faculty of Graduate Studies": [
+    
   ],
   "University of Moratuwa:Faculty of Architecture": [
     "Honours Degree of Bachelor of Architecture",
