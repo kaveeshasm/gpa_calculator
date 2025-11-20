@@ -330,7 +330,37 @@ const degrees: { [key: string]: string[] } = {
   ],
   "University of Moratuwa:Faculty of Graduate Studies": [
 
-  ]
+  ],
+  "University of Ruhuna:Faculty of Agriculture": [
+
+  ],
+  "University of Ruhuna:Faculty of Allied Health Science": [
+
+  ],
+  "University of Ruhuna:Faculty of Engineering": [
+
+  ],
+  "University of Ruhuna:Faculty of Fisheries and Marine Sciences & Technology": [
+
+  ],
+  "University of Ruhuna:Faculty of Graduate Studies": [
+
+  ],
+  "University of Ruhuna:Faculty of Humanities and Social Sciences": [
+
+  ],
+  "University of Ruhuna:Faculty of Management and Finance": [
+
+  ],
+  "University of Ruhuna:Faculty of Medicine": [
+
+  ],
+  "University of Ruhuna:Faculty of Science": [
+
+  ],
+  "University of Ruhuna:Faculty of Technology": [
+
+  ],
 };
 
 
