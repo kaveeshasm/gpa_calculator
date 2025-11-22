@@ -332,7 +332,9 @@ const degrees: { [key: string]: string[] } = {
 
   ],
   "University of Ruhuna:Faculty of Agriculture": [
-
+    "Bachelor of the Science Honors in Agricultural Resource Management and Technology",
+    "Bachelor of the Science Honors in Agribusiness Management",
+    "Bachelor of the Science Honors in Green Technology "
   ],
   "University of Ruhuna:Faculty of Allied Health Science": [
 
