@@ -396,8 +396,41 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor Of Information & Communication Technology Honours", 
     "Bachelor Of Biosystem Technology Honours"
   ],
+  "University of Kelaniya:Faculty of Commerce & Management Studies": [
+    "Bachelor of Business Management Honours in Accountancy",
+    "Bachelor  of Business Management  Honours in Auditing and Forensic Accounting",
+    "Bachelor of Business Management Honours in Accounting Information Systems",
+    "Bachelor  of Commerce Honors Degree",
+    "Bachelor  of Commerce Honors in Business Technology",  
+    "Bachelor  of Commerce Honors in Entrepreneurship",
+    "Bachelor  of Commerce Honors in Financial  Management",
+    "Bachelor of Business Management Honours in Insurance and Finance",
+    "Bachelor  of Business Management Honours in Financial Engineering",
+    "Bachelor  of Business Management Honours in Insurance",
+    "Bachelor  of Business Management Honours in Banking",
+    "Bachelor of Business Management Honours in Human Resource",
+    "Bachelor of Business Management Honours in Marketing",
+    "Bachelor of Business Management Honours in Digital Marketing"
+  ],
+  "University of Kelaniya:Faculty of Computing and Technology": [
+    
+  ],
+  "University of Kelaniya:Faculty of Graduate Studies": [
+    
+  ],
+  "University of Kelaniya:Faculty of Humanities": [
+    
+  ],
+  "University of Kelaniya:Faculty of Medicine": [
+    
+  ],
+  "University of Kelaniya:Faculty of Science": [
+    
+  ],
+  "University of Kelaniya:Faculty of Social Sciences": [
+    
+  ],
 };
-
 
 export default function Community() {
   const [user, setUser] = useState<User | null>(null);
