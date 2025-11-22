@@ -144,6 +144,15 @@ const faculties: { [key: string]: string[] } = {
     "Faculty of Medicine",
     "Faculty of Science",
     "Faculty of Technology"
+  ],
+  "University of Kelaniya": [
+    "Faculty of Commerce & Management Studies",
+    "Faculty of Computing and Technology",
+    "Faculty of Graduate Studies",
+    "Faculty of Humanities",
+    "Faculty of Medicine",
+    "Faculty of Science",
+    "Faculty of Social Sciences"
   ]
 };
 
