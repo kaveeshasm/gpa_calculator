@@ -413,7 +413,10 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Business Management Honours in Digital Marketing"
   ],
   "University of Kelaniya:Faculty of Computing and Technology": [
-    
+    "Bachelor of Information and Communication Technology Honours",
+    "Bachelor of Engineering Technology Honours",
+    "Bachelor of Science Honours in Computer Science",
+    "Bachelor of Biosystems Technology Honours"
   ],
   "University of Kelaniya:Faculty of Graduate Studies": [
     
