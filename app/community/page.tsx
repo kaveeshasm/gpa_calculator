@@ -422,7 +422,37 @@ const degrees: { [key: string]: string[] } = {
     
   ],
   "University of Kelaniya:Faculty of Humanities": [
-    
+    "Bachelor of Arts degree in Drama & Theatre",
+    "Bachelor of Arts Honours Degree in Image Arts",
+    "Bachelor of Arts Honours Degree in Drama & Theatre",
+    "Bachelor of Arts Honours Degree in Film and Television Studies",
+    "Bachelor of Arts Honours Degree in English",
+    "Bachelor of Arts Honours Degree in TESL",
+    "Bachelor of Arts Degree in Visual Arts & Design",
+    "Bachelor of Arts Honours Degree in Performing Arts - (Dance)",
+    "Bachelor of Arts Honours Degree in Performing Arts - (Music)",
+    "Bachelor of Arts Honours Degree in Visual Arts",
+    "Bachelor of Arts Honours Degree in Hindi Studies",
+    "Bachelor of Arts Degree in Translation Methods",
+    "Bachelor of Arts Degree in Tamil as a Second Language",
+    "Bachelor of Arts Honours Degree in Linguistics",
+    "Bachelor of Arts Honours Degree in Translation Studies",
+    "Bachelor of Arts Honours Degree in Chinese",
+    "Bachelor of Arts Honours Degree in French",
+    "Bachelor of Arts Honours Degree in German",
+    "Bachelor of Arts Honours Degree in Japanese",
+    "Bachelor of Arts Honours Degree in Korean",
+    "Bachelor of Arts Honours Degree in Russian",
+    "Bachelor of Arts Honours Degree in Pāli",
+    "Bachelor of Arts Honours Degree in Buddhist Philosophy",
+    "Bachelor of Arts Honours Degree in Buddhist Culture",
+    "Bachelor of Arts Honours Degree in Buddhist Psychology",
+    "Bachelor of Arts Honours Degree in Sanskrit",
+    "Bachelor of Arts Honours Degree in Vāstuvidyā",
+    "Bachelor of Arts Honours Degree in Sinhala",
+    "Bachelor of Arts Honours Degree in Literary Criticism",
+    "Bachelor of Arts Honours Degree in Western Classical Culture",
+    "Bachelor of Arts Honours Degree in Christian Culture"
   ],
   "University of Kelaniya:Faculty of Medicine": [
     
