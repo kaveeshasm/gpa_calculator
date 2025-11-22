@@ -455,7 +455,9 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Arts Honours Degree in Christian Culture"
   ],
   "University of Kelaniya:Faculty of Medicine": [
-    
+    "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+    "Bachelor of the Science Honors in Speech and Hearing Sciences",
+    "Bachelor of the Science Honors in Occupational Therapy"
   ],
   "University of Kelaniya:Faculty of Science": [
     
