@@ -343,7 +343,8 @@ const degrees: { [key: string]: string[] } = {
 
   ],
   "University of Ruhuna:Faculty of Fisheries and Marine Sciences & Technology": [
-
+    "Bachelor of the Science Honors in Fisheries and Marine Sciences",
+    "Bachelor of the Science Honors in Marine and Freshwater Sciences"
   ],
   "University of Ruhuna:Faculty of Graduate Studies": [
 
