@@ -350,7 +350,21 @@ const degrees: { [key: string]: string[] } = {
 
   ],
   "University of Ruhuna:Faculty of Humanities and Social Sciences": [
-
+    "Bachelor of Arts Honours in Economics",
+    "Bachelor of Arts Honours in Social Statistics",
+    "Bachelor of Arts Honours in English",
+    "Bachelor of Arts English and Linguistics",
+    "Bachelor of Arts Honours",
+    "Bachelor of Arts Honours in Geography",
+    "Bachelor of Arts Honours in History",
+    "Bachelor of Arts Honours in Archaeology",
+    "Bachelor of Arts Honours in Information Technology",
+    "Bachelor of Arts Honours in Buddhist Studies in Buddhist Culture",
+    "Bachelor of Arts Honours in Buddhist Studies in Buddhist Philosophy",
+    "Bachelor of Arts Honours in Pali",
+    "Bachelor of Arts Honours in Political Science",
+    "Bachelor of Arts Honours in Sinhala",
+    "Bachelor of Arts Honours in Sociology"
   ],
   "University of Ruhuna:Faculty of Management and Finance": [
 
