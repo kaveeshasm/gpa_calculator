@@ -383,7 +383,9 @@ const degrees: { [key: string]: string[] } = {
 
   ],
   "University of Ruhuna:Faculty of Technology": [
-
+    "Bachelor Of Engineering Technology Honours",
+    "Bachelor Of Information & Communication Technology Honours", 
+    "Bachelor Of Biosystem Technology Honours"
   ],
 };
 
