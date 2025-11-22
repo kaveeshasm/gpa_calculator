@@ -369,7 +369,12 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Arts Honours in Sociology"
   ],
   "University of Ruhuna:Faculty of Management and Finance": [
-
+    "Bachelor of Business Administration Honours in Accounting",
+    "Bachelor of Business Administration Honors in Business Management",
+    "Bachelor of Business Administration Honors in Finance",
+    "Bachelor of Business Administration Honors in Entrepreneurship",
+    "Bachelor of Business Administration Honors in Human Resources Management",
+    "Bachelor of Business Administration Honors in Marketing Management"
   ],
   "University of Ruhuna:Faculty of Medicine": [
 
