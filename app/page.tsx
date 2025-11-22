@@ -4,6 +4,7 @@ import GraduateHat from "./graduation-hat.png";
 import GPACalculator from "./GPACalculator";
 import Link from "next/link";
 import Logo from "../public/logo.png"
+import Footer from "./Footer/page"; 
 
 const archivoBlack = Archivo_Black({
   subsets: ["latin"],
@@ -53,6 +54,7 @@ export default function Home() {
           <GPACalculator />
         </section>
       </div>
+      <Footer />
     </div>
   );
 }

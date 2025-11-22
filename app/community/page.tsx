@@ -14,6 +14,7 @@ import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Logo from "../../public/logo.png";
+import Footer from "../Footer/page";
 
 
 interface GradePoint {
@@ -1712,6 +1713,7 @@ export default function Community() {
           </div>
         </div>
       </main>
+      <Footer />
 
       {/* Modal Overlay */}
       {showUniSelection && (
