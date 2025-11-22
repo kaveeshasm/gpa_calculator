@@ -377,7 +377,7 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Business Administration Honors in Marketing Management"
   ],
   "University of Ruhuna:Faculty of Medicine": [
-
+    "Bachelor of Medicine and Bachelor of Surgery (MBBS)"
   ],
   "University of Ruhuna:Faculty of Science": [
 
