@@ -519,7 +519,18 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor Of Arts Honors in Social Work"
   ],
   "University of Sri Jayewardenepura:Faculty of Management Studies & Commerce": [
-    
+    "Bachelor Of Science Honors in Accounting",
+    "Bachelor Of Science Honors in Business Administration",
+    "Bachelor Of Science Honors in Business Administration(Business Economics)",
+    "Bachelor of Commerce Honours",
+    "Bachelor Of Science Honours in Operations and Technology Management",
+    "Bachelor Of Science Honours in Entrepreneurship",
+    "Bachelor Of Science Honours in Estate Management and Valuation",
+    "Bachelor Of Science Honours in Finance",
+    "Bachelor Of Science Honours in Human Resource Management",
+    "Bachelor Of Science Honours in Business Information Systems",
+    "Bachelor Of Science Honours in Marketing Management",
+    "Bachelor Of Science Honours in Management (Public)"
   ],
   "University of Sri Jayewardenepura:Faculty of Applied Sciences": [
     
