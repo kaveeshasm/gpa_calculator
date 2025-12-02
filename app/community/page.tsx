@@ -154,6 +154,19 @@ const faculties: { [key: string]: string[] } = {
     "Faculty of Medicine",
     "Faculty of Science",
     "Faculty of Social Sciences"
+  ],
+  "University of Sri Jayewardenepura": [
+    "Faculty of Humanities & Social Sciences",
+    "Faculty of Management Studies & Commerce",
+    "Faculty of Applied Sciences",
+    "Faculty of Medical Sciences",
+    "Faculty of Allied Health Science",
+    "Faculty of Technology",
+    "Faculty of Engineering",
+    "Faculty of Computing",
+    "Faculty of Urban and Aquatic Bioresources",
+    "Faculty of Dental Sciences",
+    "Faculty of Graduate Studies"
   ]
 };
 
