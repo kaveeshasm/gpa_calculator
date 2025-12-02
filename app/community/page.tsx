@@ -575,10 +575,13 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Science Honours in Engineering"
   ],
   "University of Sri Jayewardenepura:Faculty of Computing": [
-    
+    "Bachelor of Computing Honours in Computer Science",
+    "Bachelor of Computing Honours in Software Engineering",
+    "Bachelor of Computing Honours in Information Systems"
   ],
   "University of Sri Jayewardenepura:Faculty of Urban and Aquatic Bioresources": [
-    
+    "Bachelor of Science Honours in Aquatic Bioresources",
+    "Bachelor of Science Honours in Urban Bioresources"
   ],
   "University of Sri Jayewardenepura:Faculty of Dental Sciences": [
     
