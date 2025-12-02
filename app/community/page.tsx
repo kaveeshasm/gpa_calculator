@@ -461,7 +461,15 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of the Science Honors in Occupational Therapy"
   ],
   "University of Kelaniya:Faculty of Science": [
-    
+    "Bachelor Of Science Honors",
+    "Bachelor Of Science Honors in Environmental Conservation and Managemnet",
+    "Bachelor Of Science Honors in Information Technology",
+    "Bachelor Of Science in Physics And Electronics",
+    "Bachelor Of Science Honors in Applied Chemistry",
+    "Bachelor Of Science Honors in Electronics And Computer Science",
+    "Bachelor Of Science Honors in Management AND Information Technology",
+    "Bachelor Of Science Honors in Software Engineering",
+    "Bachelor Of Science Honors in Sports Science",
   ],
   "University of Kelaniya:Faculty of Social Sciences": [
     
