@@ -533,7 +533,28 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor Of Science Honours in Management (Public)"
   ],
   "University of Sri Jayewardenepura:Faculty of Applied Sciences": [
-    
+    "Bachelor of Science",
+    "Bachelor of Science in ICT",
+    "Bachelor of Science Honours in Chemistry",
+    "Bachelor of Science Honours in Plant Biotechnology",
+    "Bachelor of Science Honours in Microbiology",
+    "Bachelor of Science Honours in Plant Biology",
+    "Bachelor of Science Honours in Zoology",
+    "Bachelor of Science Honours in Aquatic Resource Management",
+    "Bachelor of Science Honours in Environmental Management & Forestry",
+    "Bachelor of Science Honours in Mathematics",
+    "Bachelor of Science Honours in Applied Mathematics",
+    "Bachelor of Science Honours in Physics",
+    "Bachelor of Science Honours in Statistics",
+    "Bachelor of Science Honours in Computer Science",
+    "Bachelor of Science Honours in Biology",
+    "Bachelor of Science Honours in Industrial Chemistry",
+    "Bachelor of Science Honours in Polymer Science and Technology",
+    "Bachelor of Science Honours in Genetics and Molecular Biology",
+    "Bachelor of Science Honours in Food Science and Technology",
+    "Bachelor of Science Honours in Sport Science and Management",
+    "Bachelor of Science Honours in Polymer Science and Industrial Management",
+    "Bachelor of Science Honours in Applied Sciences"
   ],
   "University of Sri Jayewardenepura:Faculty of Medical Sciences": [
     
