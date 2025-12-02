@@ -487,8 +487,68 @@ const degrees: { [key: string]: string[] } = {
   "University of Kelaniya:Faculty of Social Sciences": [
     
   ],
+  "University of Sri Jayewardenepura:Faculty of Humanities & Social Sciences": [
+    "Bachelor Of Arts Honors in Anthropology",
+    "Bachelor Of Arts Honors in Criminology And Criminal Justice",
+    "Bachelor Of Arts Honors in Economics",
+    "Bachelor Of Arts Honors in English",
+    "Bachelor Of Arts Honors in Teachning English as a Second Language",
+    "Bachelor Of Arts Honors in Geography",
+    "Bachelor Of Arts Honors in Geo-Spatial Technologies",
+    "Bachelor Of Arts Honors in History",
+    "Bachelor Of Arts Honors in Archaeology",
+    "Bachelor Of Arts Honors in Information Communication Technology",
+    "Bachelor Of Arts Honors in Sanskrit",
+    "Bachelor Of Arts Honors in Hindi",
+    "Bachelor Of Arts Honors in Dance and Cultural Studies",
+    "Bachelor Of Arts Honors in Music",
+    "Bachelor Of Arts Honors in Creative Music Technology and Production",
+    "Bachelor Of Arts Honors in Pali",
+    "Bachelor Of Arts Honors in Buddhist Civilization",
+    "Bachelor Of Arts Honors in Buddhist Philosophy",
+    "Bachelor Of Arts Honors in Buddhist Heritage and Tourism",
+    "Bachelor Of Arts Honors in Philosophy",
+    "Bachelor Of Arts Honors in Psychology",
+    "Bachelor Of Arts Honors in Political Science",
+    "Bachelor Of Arts Honors in Sinhala",
+    "Bachelor Of Arts Honors in Mass Communication",
+    "Bachelor Of Arts Honors in Social Statistics",
+    "Bachelor Of Arts Honors in Business Statistics",
+    "Bachelor Of Arts Honors in Information Technology",
+    "Bachelor Of Arts Honors in Sociology",
+    "Bachelor Of Arts Honors in Social Work"
+  ],
+  "University of Sri Jayewardenepura:Faculty of Management Studies & Commerce": [
+    
+  ],
+  "University of Sri Jayewardenepura:Faculty of Applied Sciences": [
+    
+  ],
+  "University of Sri Jayewardenepura:Faculty of Medical Sciences": [
+    
+  ],
+  "University of Sri Jayewardenepura:Faculty of Allied Health Science": [
+    
+  ],
+  "University of Sri Jayewardenepura:Faculty of Technology": [
+    
+  ],
+  "University of Sri Jayewardenepura:Faculty of Engineering": [
+    
+  ],
+  "University of Sri Jayewardenepura:Faculty of Computing": [
+    
+  ],
+  "University of Sri Jayewardenepura:Faculty of Urban and Aquatic Bioresources": [
+    
+  ],
+  "University of Sri Jayewardenepura:Faculty of Dental Sciences": [
+    
+  ],
+  "University of Sri Jayewardenepura:Faculty of Graduate Studies": [
+    
+  ],
 };
-
 export default function Community() {
   const [user, setUser] = useState<User | null>(null);
   const [leaderboard, setLeaderboard] = useState<User[]>([]);
