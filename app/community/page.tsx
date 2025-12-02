@@ -561,7 +561,10 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Science Honours in Human Biology",
   ],
   "University of Sri Jayewardenepura:Faculty of Allied Health Science": [
-    
+    "Bachelor of Science Honours in Nursing and Midwifery",
+    "Bachelor of Pharmacy Honours",
+    "Bachelor of Science Honours in Medical Laboratory Sciences",
+    "Bachelor of Science Honours in Optometry"
   ],
   "University of Sri Jayewardenepura:Faculty of Technology": [
     
