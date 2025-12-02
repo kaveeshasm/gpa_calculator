@@ -179,21 +179,21 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Science Honours Data Science"
   ],
   "Sabaragamuwa University of Sri Lanka:Faculty of Social Sciences & Languages": [
-    "Bachelor of Arts Honors in Economics",
-    "Bachelor of Arts Honors in Statistics",
-    "Bachelor of Arts Honors in Information and Communication Technology (Offered in English Medium Only)",
+    "Bachelor of Arts Honours in Economics",
+    "Bachelor of Arts Honours in Statistics",
+    "Bachelor of Arts Honours in Information and Communication Technology (Offered in English Medium Only)",
     "Teaching English as a Second Language (ESL)",
-    "Bachelor of Arts Honors in Geography",
-    "Bachelor of Arts Honors in Sinhala",
-    "Bachelor of Arts Honors in Tamil",
-    "Bachelor of Arts Honors in English",
-    "Bachelor of Arts Honors in German",
-    "Bachelor of Arts Honors in Japanese",
-    "Bachelor of Arts Honors in Chinese",
-    "Bachelor of Arts Honors in Hindi",
-    "Bachelor of Arts Honors in Translation Studies",
-    "Bachelor of Arts Honors in Political Science",
-    "Bachelor of Arts Honors in Sociology"
+    "Bachelor of Arts Honours in Geography",
+    "Bachelor of Arts Honours in Sinhala",
+    "Bachelor of Arts Honours in Tamil",
+    "Bachelor of Arts Honours in English",
+    "Bachelor of Arts Honours in German",
+    "Bachelor of Arts Honours in Japanese",
+    "Bachelor of Arts Honours in Chinese",
+    "Bachelor of Arts Honours in Hindi",
+    "Bachelor of Arts Honours in Translation Studies",
+    "Bachelor of Arts Honours in Political Science",
+    "Bachelor of Arts Honours in Sociology"
   ],
   "Sabaragamuwa University of Sri Lanka:Faculty of Applied Sciences": [
     "Bachelor of Science Honours Degree in Food Science and Technology",
@@ -355,21 +355,21 @@ const degrees: { [key: string]: string[] } = {
 
   ],
   "University of Ruhuna:Faculty of Agriculture": [
-    "Bachelor of the Science Honors in Agricultural Resource Management and Technology",
-    "Bachelor of the Science Honors in Agribusiness Management",
-    "Bachelor of the Science Honors in Green Technology "
+    "Bachelor of the Science Honours in Agricultural Resource Management and Technology",
+    "Bachelor of the Science Honours in Agribusiness Management",
+    "Bachelor of the Science Honours in Green Technology "
   ],
   "University of Ruhuna:Faculty of Allied Health Science": [
-    "Bachelor of Science Honors in Medical Laboratory Science",
-    "Bachelor of Science Honors in Nursing",
-    "Bachelor of Pharmacy Honors"
+    "Bachelor of Science Honours in Medical Laboratory Science",
+    "Bachelor of Science Honours in Nursing",
+    "Bachelor of Pharmacy Honours"
   ],
   "University of Ruhuna:Faculty of Engineering": [
 
   ],
   "University of Ruhuna:Faculty of Fisheries and Marine Sciences & Technology": [
-    "Bachelor of the Science Honors in Fisheries and Marine Sciences",
-    "Bachelor of the Science Honors in Marine and Freshwater Sciences"
+    "Bachelor of the Science Honours in Fisheries and Marine Sciences",
+    "Bachelor of the Science Honours in Marine and Freshwater Sciences"
   ],
   "University of Ruhuna:Faculty of Graduate Studies": [
 
@@ -393,11 +393,11 @@ const degrees: { [key: string]: string[] } = {
   ],
   "University of Ruhuna:Faculty of Management and Finance": [
     "Bachelor of Business Administration Honours in Accounting",
-    "Bachelor of Business Administration Honors in Business Management",
-    "Bachelor of Business Administration Honors in Finance",
-    "Bachelor of Business Administration Honors in Entrepreneurship",
-    "Bachelor of Business Administration Honors in Human Resources Management",
-    "Bachelor of Business Administration Honors in Marketing Management"
+    "Bachelor of Business Administration Honours in Business Management",
+    "Bachelor of Business Administration Honours in Finance",
+    "Bachelor of Business Administration Honours in Entrepreneurship",
+    "Bachelor of Business Administration Honours in Human Resources Management",
+    "Bachelor of Business Administration Honours in Marketing Management"
   ],
   "University of Ruhuna:Faculty of Medicine": [
     "Bachelor of Medicine and Bachelor of Surgery (MBBS)"
@@ -414,10 +414,10 @@ const degrees: { [key: string]: string[] } = {
     "Bachelor of Business Management Honours in Accountancy",
     "Bachelor  of Business Management  Honours in Auditing and Forensic Accounting",
     "Bachelor of Business Management Honours in Accounting Information Systems",
-    "Bachelor  of Commerce Honors Degree",
-    "Bachelor  of Commerce Honors in Business Technology",  
-    "Bachelor  of Commerce Honors in Entrepreneurship",
-    "Bachelor  of Commerce Honors in Financial  Management",
+    "Bachelor  of Commerce Honours Degree",
+    "Bachelor  of Commerce Honours in Business Technology",  
+    "Bachelor  of Commerce Honours in Entrepreneurship",
+    "Bachelor  of Commerce Honours in Financial  Management",
     "Bachelor of Business Management Honours in Insurance and Finance",
     "Bachelor  of Business Management Honours in Financial Engineering",
     "Bachelor  of Business Management Honours in Insurance",
@@ -470,58 +470,58 @@ const degrees: { [key: string]: string[] } = {
   ],
   "University of Kelaniya:Faculty of Medicine": [
     "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
-    "Bachelor of the Science Honors in Speech and Hearing Sciences",
-    "Bachelor of the Science Honors in Occupational Therapy"
+    "Bachelor of the Science Honours in Speech and Hearing Sciences",
+    "Bachelor of the Science Honours in Occupational Therapy"
   ],
   "University of Kelaniya:Faculty of Science": [
-    "Bachelor Of Science Honors",
-    "Bachelor Of Science Honors in Environmental Conservation and Managemnet",
-    "Bachelor Of Science Honors in Information Technology",
+    "Bachelor Of Science Honours",
+    "Bachelor Of Science Honours in Environmental Conservation and Managemnet",
+    "Bachelor Of Science Honours in Information Technology",
     "Bachelor Of Science in Physics And Electronics",
-    "Bachelor Of Science Honors in Applied Chemistry",
-    "Bachelor Of Science Honors in Electronics And Computer Science",
-    "Bachelor Of Science Honors in Management AND Information Technology",
-    "Bachelor Of Science Honors in Software Engineering",
-    "Bachelor Of Science Honors in Sports Science",
+    "Bachelor Of Science Honours in Applied Chemistry",
+    "Bachelor Of Science Honours in Electronics And Computer Science",
+    "Bachelor Of Science Honours in Management AND Information Technology",
+    "Bachelor Of Science Honours in Software Engineering",
+    "Bachelor Of Science Honours in Sports Science",
   ],
   "University of Kelaniya:Faculty of Social Sciences": [
     
   ],
   "University of Sri Jayewardenepura:Faculty of Humanities & Social Sciences": [
-    "Bachelor Of Arts Honors in Anthropology",
-    "Bachelor Of Arts Honors in Criminology And Criminal Justice",
-    "Bachelor Of Arts Honors in Economics",
-    "Bachelor Of Arts Honors in English",
-    "Bachelor Of Arts Honors in Teachning English as a Second Language",
-    "Bachelor Of Arts Honors in Geography",
-    "Bachelor Of Arts Honors in Geo-Spatial Technologies",
-    "Bachelor Of Arts Honors in History",
-    "Bachelor Of Arts Honors in Archaeology",
-    "Bachelor Of Arts Honors in Information Communication Technology",
-    "Bachelor Of Arts Honors in Sanskrit",
-    "Bachelor Of Arts Honors in Hindi",
-    "Bachelor Of Arts Honors in Dance and Cultural Studies",
-    "Bachelor Of Arts Honors in Music",
-    "Bachelor Of Arts Honors in Creative Music Technology and Production",
-    "Bachelor Of Arts Honors in Pali",
-    "Bachelor Of Arts Honors in Buddhist Civilization",
-    "Bachelor Of Arts Honors in Buddhist Philosophy",
-    "Bachelor Of Arts Honors in Buddhist Heritage and Tourism",
-    "Bachelor Of Arts Honors in Philosophy",
-    "Bachelor Of Arts Honors in Psychology",
-    "Bachelor Of Arts Honors in Political Science",
-    "Bachelor Of Arts Honors in Sinhala",
-    "Bachelor Of Arts Honors in Mass Communication",
-    "Bachelor Of Arts Honors in Social Statistics",
-    "Bachelor Of Arts Honors in Business Statistics",
-    "Bachelor Of Arts Honors in Information Technology",
-    "Bachelor Of Arts Honors in Sociology",
-    "Bachelor Of Arts Honors in Social Work"
+    "Bachelor Of Arts Honours in Anthropology",
+    "Bachelor Of Arts Honours in Criminology And Criminal Justice",
+    "Bachelor Of Arts Honours in Economics",
+    "Bachelor Of Arts Honours in English",
+    "Bachelor Of Arts Honours in Teachning English as a Second Language",
+    "Bachelor Of Arts Honours in Geography",
+    "Bachelor Of Arts Honours in Geo-Spatial Technologies",
+    "Bachelor Of Arts Honours in History",
+    "Bachelor Of Arts Honours in Archaeology",
+    "Bachelor Of Arts Honours in Information Communication Technology",
+    "Bachelor Of Arts Honours in Sanskrit",
+    "Bachelor Of Arts Honours in Hindi",
+    "Bachelor Of Arts Honours in Dance and Cultural Studies",
+    "Bachelor Of Arts Honours in Music",
+    "Bachelor Of Arts Honours in Creative Music Technology and Production",
+    "Bachelor Of Arts Honours in Pali",
+    "Bachelor Of Arts Honours in Buddhist Civilization",
+    "Bachelor Of Arts Honours in Buddhist Philosophy",
+    "Bachelor Of Arts Honours in Buddhist Heritage and Tourism",
+    "Bachelor Of Arts Honours in Philosophy",
+    "Bachelor Of Arts Honours in Psychology",
+    "Bachelor Of Arts Honours in Political Science",
+    "Bachelor Of Arts Honours in Sinhala",
+    "Bachelor Of Arts Honours in Mass Communication",
+    "Bachelor Of Arts Honours in Social Statistics",
+    "Bachelor Of Arts Honours in Business Statistics",
+    "Bachelor Of Arts Honours in Information Technology",
+    "Bachelor Of Arts Honours in Sociology",
+    "Bachelor Of Arts Honours in Social Work"
   ],
-  "University of Sri Jayewardenepura:Faculty of Management Studies & Commerce": [
-    "Bachelor Of Science Honors in Accounting",
-    "Bachelor Of Science Honors in Business Administration",
-    "Bachelor Of Science Honors in Business Administration(Business Economics)",
+  "University of Sri Jayewardenepura:Faculty of Management Studies and Commerce": [
+    "Bachelor Of Science Honours in Accounting",
+    "Bachelor Of Science Honours in Business Administration",
+    "Bachelor Of Science Honours in Business Administration(Business Economics)",
     "Bachelor of Commerce Honours",
     "Bachelor Of Science Honours in Operations and Technology Management",
     "Bachelor Of Science Honours in Entrepreneurship",
