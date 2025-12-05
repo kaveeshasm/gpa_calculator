@@ -1232,7 +1232,8 @@ export default function Community() {
             </>
           );
         case 2: // Degree
-          const degreeList = degrees[selectedFaculty] || [];
+          const degreeKey = `${selectedUniversity}:${selectedFaculty}`;
+          const degreeList = degrees[degreeKey] || [];
           return (
             <>
               <h2 className="text-2xl font-bold text-[#008080] mb-2">Select Your Degree</h2>
