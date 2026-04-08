@@ -1174,6 +1174,7 @@ export default function Community() {
     try {
       const userRef = doc(db, "users", user.id);
       await updateDoc(userRef, {
+        semesterData,
         gpa: newFinalGPA,
         gpaHistory: sortedList,
       });
